@@ -31,11 +31,10 @@ jobs:
                   with zf.open(info) as src, open(rel, 'wb') as dst:
                       dst.write(src.read())
           PY
-          rm -f .github/workflows/sync-archive.yml
       - name: Commit unpacked files
         run: |
           git config user.name "tanphamduy2005mainspurpose-cyber"
-          git config user.email "tanphamduy2005mainspurpose@gmail.com"
+          git config user.email "tanphamduy2005.mainspurpose@gmail.com"
           git add -A
           git commit -m "feat: release LEXIPLAY v9.0 RC1 (QA verified, Privacy Policy & CH Play Kit)"
           git push origin main
