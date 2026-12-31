@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="day" data-cefr="A1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <title>LEXIPLAY v9.0 — 3D Arcade Studio · Zero-Interrupt Flow &amp; Custom Deck</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./src/config.js"></script>
+  <script defer src="./src/vocabCefrData.js"></script>
+  <script defer src="./src/grammarCefrData.js"></script>
+  <script defer src="./src/storage.js"></script>
+  <script defer src="./src/audio.js"></script>
+  <script defer src="./src/ads.js"></script>
+  <script defer src="./src/study.js"></script>
+  <script defer src="./src/exam.js"></script>
+  <script defer src="./src/games/echoSurvivor.js"></script>
+  <script defer src="./src/games/flashBlitz.js"></script>
+  <script defer src="./src/games/nitroLexicon.js"></script>
+  <script defer src="./src/games/wordGrid.js"></script>
+  <script defer src="./src/app.js"></script>
+</head>
+<body>
+  <div id="viewport-outer">
+    <div id="game-shell" data-theme="day" data-cefr="A1" role="application" aria-label="LexiPlay CEFR Study and Arcade Hub v9.0">
+
+      <!-- ==================== VIEW 1: LEXIPLAY HUB (3 TABS) ==================== -->
+      <div id="view-hub" class="view-layer">
+        <header class="hub-header">
+          <div class="hub-brand-wrap">
+            <!-- LEXI — Origami Fire-Owl Mascot (13+ Geometric Inline SVG) -->
+            <svg id="lexi-mascot" class="lexi-mascot is-idle" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+              <ellipse cx="32" cy="58" rx="16" ry="3.5" fill="rgba(29,27,46,0.16)"/>
+              <g class="lexi-body">
+                <polygon class="lexi-wing-l" points="14,28 4,40 17,46" fill="var(--cefr-ledge, #0F7636)"/>
+                <polygon class="lexi-wing-r" points="50,28 60,40 47,46" fill="var(--cefr-ledge, #0F7636)"/>
+                <polygon points="18,18 46,18 52,44 32,54 12,44" fill="var(--cefr-main, #16A34A)"/>
+                <polygon points="18,18 13,6 27,15" fill="var(--cefr-ledge, #0F7636)"/>
+                <polygon points="46,18 51,6 37,15" fill="var(--cefr-ledge, #0F7636)"/>
+                <polygon points="20,20 44,20 47,36 32,44 17,36" fill="#FFFDF8"/>
+                <polygon points="26,45 38,45 32,52" fill="#FEF3C7" opacity="0.88"/>
+                <g class="lexi-eyes">
+                  <polygon points="22,26 29,27.5 27.5,32.5 21.5,31" fill="#1D1B2E"/>
+                  <polygon points="42,26 35,27.5 36.5,32.5 42.5,31" fill="#1D1B2E"/>
+                  <circle cx="24.5" cy="28.5" r="1.2" fill="#FFFDF8"/>
+                  <circle cx="39.5" cy="28.5" r="1.2" fill="#FFFDF8"/>
+                </g>
+                <polygon points="29,33 35,33 32,39" fill="#F59E0B"/>
+              </g>
+            </svg>
+            <div class="hub-brand">
+              <div class="hub-logo">LEXI<span>PLAY</span> <small class="ver-tag mono">v9.0</small></div>
+              <div class="hub-sub mono">3D ARCADE STUDIO · ZERO-INTERRUPT · CUSTOM DECK</div>
+            </div>
+          </div>
+          <div class="hub-header-actions">
+            <div class="hud-gold-pill mono big">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="hub-gold-val">0</span>
+            </div>
+            <button id="btn-bgm-toggle" class="theme-toggle-btn btn-tactile mono" type="button" title="Bật/tắt nhạc nền BGM" aria-label="Bật tắt nhạc nền">🎵</button>
+            <button id="btn-theme-toggle" class="theme-toggle-btn btn-tactile" type="button" title="Đổi giao diện Sáng / Tối dịu mắt" aria-label="Đổi giao diện Sáng / Tối"></button>
+          </div>
+        </header>
+
+        <!-- Shared 6-Level CEFR Selector Bar -->
+        <nav id="cefr-level-bar" class="cefr-bar" aria-label="Chọn cấp độ Cambridge CEFR"></nav>
+
+        <!-- Hub Scrollable Content -->
+        <main class="hub-main">
+          <!-- TAB 1: HỌC FLASHCARDS (3D FLIP + TIER & SET 20 TỪ + DAILY QUESTS + SRS) -->
+          <section id="tab-study" class="hub-tab">
+            <!-- v9.0 Hub Action Strip: Login Streak 7d · 8 Achievements · Custom Deck -->
+            <div class="v9-action-bar">
+              <button id="btn-open-streak" class="v9-pill-btn btn-tactile mono" type="button">
+                🎁 Điểm danh <span id="streak-dot" class="v9-notif-dot hidden"></span>
+              </button>
+              <button id="btn-open-achievements" class="v9-pill-btn btn-tactile mono" type="button">
+                🏆 Thành tựu <span id="ach-ready-dot" class="v9-notif-dot hidden"></span>
+              </button>
+              <button id="btn-open-custom-deck" class="v9-pill-btn btn-tactile mono" type="button">
+                📚 Bộ từ riêng
+              </button>
+            </div>
+
+            <!-- v8.1 Daily Quests Strip -->
+            <div id="daily-quests-card" class="daily-quests-card">
+              <div class="dq-header">
+                <span class="dq-title mono">🎯 NHIỆM VỤ HÔM NAY</span>
+                <span id="dq-summary-pill" class="dq-pill mono">0/3 XONG</span>
+              </div>
+              <div id="daily-quests-list" class="dq-list"></div>
+            </div>
+
+            <div class="study-header-card">
+              <div class="study-lv-row">
+                <strong id="study-level-title">Cambridge CEFR A1 · Foundation</strong>
+                <span id="study-batch-hint" class="mono batch-pill">Lô 0/5 (+15🪙)</span>
+              </div>
+              <p id="study-level-desc" class="study-desc"></p>
+              <div class="study-prog-track"><div id="study-progress-fill" class="study-prog-fill"></div></div>
+              <div id="study-progress-stats" class="study-prog-stats mono">Đã học 0/60 · Thuộc 0 · Cần ôn 0</div>
+            </div>
+
+            <!-- Tier Selector (T1 Free, T2 500, T3 900, T4 1200) -->
+            <div id="study-tier-tabs" class="tier-tabs-row"></div>
+
+            <!-- Next Tier Unlock Banner -->
+            <div id="study-unlock-banner" class="unlock-banner">
+              <span id="study-unlock-text" class="unlock-text">Tier 2 (+80 từ) · 500 🪙</span>
+              <button id="study-unlock-btn" class="unlock-mini-btn mono" type="button">Xem mẫu</button>
+            </div>
+
+            <!-- Set 20-word Selector -->
+            <div id="study-set-tabs" class="set-tabs-scroll"></div>
+
+            <div class="study-toolbar">
+              <div class="seg-group">
+                <button id="study-filter-all" class="seg-btn active" type="button">Tất cả</button>
+                <button id="study-filter-unstudied" class="seg-btn" type="button">Chưa học</button>
+                <button id="study-filter-weak" class="seg-btn" type="button">Cần ôn (0)</button>
+              </div>
+              <button id="study-blank-toggle" class="seg-btn cloze-toggle" type="button">Điền khuyết</button>
+            </div>
+
+            <!-- v8.1 SRS Quick-10 Forgotten Words Button -->
+            <button id="study-btn-quick-weak" class="quick-weak-btn btn-tactile mono" type="button">
+              🔥 Ôn nhanh 10 từ hay quên (0/0)
+            </button>
+
+            <!-- 3D Flip Flashcard Scene -->
+            <div id="flashcard-box" class="flashcard-scene">
+              <div id="flashcard-inner" class="flashcard-inner">
+                <!-- FRONT FACE -->
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-top">
+                    <span id="fc-status-badge" class="fc-badge mono new">TỪ MỚI</span>
+                    <span id="fc-index-label" class="fc-index mono">1 / 20</span>
+                  </div>
+
+                  <div class="fc-center">
+                    <div id="fc-word" class="fc-word">add</div>
+                    <div id="fc-phonetic" class="fc-phonetic mono">/æd/</div>
+                    <div id="fc-cloze-box" class="fc-cloze hidden"></div>
+                    <button id="fc-btn-speak" class="speaker-btn fc-speak btn-tactile btn-tactile--cefr" type="button" title="Nghe phát âm (Space)" aria-label="Nghe phát âm">
+                      <span class="speaker-ring ring-1"></span>
+                      <span class="speaker-ring ring-2"></span>
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="fc-tap-hint">Chạm thẻ để lật xem nghĩa &amp; câu ví dụ ↻</div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-top">
+                    <span id="fc-back-word" class="fc-back-word mono">add /æd/</span>
+                    <span class="fc-badge mono studied">NGHĨA &amp; VÍ DỤ</span>
+                  </div>
+                  <div id="fc-answer-box" class="fc-answer">
+                    <div id="fc-meaning" class="fc-meaning">cộng thêm</div>
+                    <div class="fc-note-paper">
+                      <div class="fc-note-label mono">VÍ DỤ TRONG NGỮ CẢNH</div>
+                      <div id="fc-example" class="fc-example">Please <mark>add</mark> two numbers on the board.</div>
+                    </div>
+                  </div>
+                  <div class="fc-tap-hint">Chạm thẻ để lật lại mặt trước ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <button id="fc-btn-flip" class="fc-flip-btn btn-tactile" type="button">Chạm thẻ để lật nghĩa ↻</button>
+
+            <div class="fc-nav-row">
+              <button id="fc-btn-prev" class="btn-secondary small-btn btn-tactile" type="button">← Trước</button>
+              <button id="fc-btn-weak" class="btn-warn small-btn btn-tactile" type="button">↺ Cần ôn</button>
+              <button id="fc-btn-studied" class="btn-success small-btn btn-tactile" type="button">✓ Đã học</button>
+              <button id="fc-btn-next" class="btn-secondary small-btn btn-tactile" type="button">Sau →</button>
+            </div>
+
+            <button id="study-btn-play-now" class="btn-primary cta-play-now btn-tactile btn-tactile--cefr" type="button">
+              🎮 Chơi 4 Game Ôn Tập Ngay →
+            </button>
+          </section>
+
+          <!-- TAB 2: 4 GAME ÔN TẬP (ARCADE HUB VỚI 4 BÌA SVG ĐỘC BẢN) -->
+          <section id="tab-games" class="hub-tab hidden">
+            <!-- v8.1 Study Buff x1.5 Gold Indicator -->
+            <div id="study-buff-banner" class="study-buff-banner hidden">
+              <span class="sbb-badge mono">⚡ BUFF x1.5 VÀNG</span>
+              <span class="sbb-text">Đã học xong lô Flashcard — Ván game tiếp theo nhận thêm +50% Vàng!</span>
+            </div>
+
+            <div class="pool-card">
+              <div class="section-label">NGUỒN TỪ VÀO GAME (SMART WORD POOL THEO TIER ĐÃ MỞ)</div>
+              <div class="seg-group full">
+                <button id="pool-mode-smart" class="seg-btn active" type="button">Smart Pool (Yếu + Đã học)</button>
+                <button id="pool-mode-all" class="seg-btn" type="button">Toàn bộ 60 từ A1</button>
+              </div>
+              <p id="pool-summary-text" class="pool-summary"></p>
+            </div>
+
+            <!-- Game #1: Echo Survivor (Deep Indigo Banner SVG) -->
+            <article class="game-card arcade-card">
+              <div class="game-card-banner banner-echo">
+                <svg viewBox="0 0 240 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle cx="38" cy="20" r="1.5" fill="#FEF3C7" opacity="0.6"/>
+                  <circle cx="92" cy="14" r="1.2" fill="#FFFDF8" opacity="0.5"/>
+                  <circle cx="205" cy="24" r="1.8" fill="#67E8F9" opacity="0.7"/>
+                  <circle cx="155" cy="70" r="1.4" fill="#FEF3C7" opacity="0.5"/>
+                  <!-- 3 Energy Relics -->
+                  <polygon points="184,18 196,25 196,39 184,46 172,39 172,25" fill="#1B1745" stroke="#34D399" stroke-width="2.5"/>
+                  <circle cx="184" cy="32" r="4" fill="#34D399"/>
+                  <polygon points="214,48 224,54 224,66 214,72 204,66 204,54" fill="#1B1745" stroke="#67E8F9" stroke-width="2"/>
+                  <circle cx="214" cy="60" r="3" fill="#67E8F9"/>
+                  <polygon points="148,46 157,51 157,62 148,67 139,62 139,51" fill="#1B1745" stroke="#FDE047" stroke-width="2"/>
+                  <!-- Tilted White Shuttle Craft -->
+                  <g transform="translate(66,46) rotate(-25)">
+                    <polygon points="-24,0 -36,-6 -32,0 -36,6" fill="#F59E0B"/>
+                    <polygon points="22,0 4,-14 -18,-11 -11,0 -18,11 4,14" fill="#FFFDF8" stroke="#38BDF8" stroke-width="2.2"/>
+                    <polygon points="-14,-10 -22,-15 -14,-4" fill="#FB7185"/>
+                    <polygon points="-14,10 -22,15 -14,4" fill="#FB7185"/>
+                    <polygon points="10,0 2,-5 -4,0 2,5" fill="#0284C7"/>
+                  </g>
+                </svg>
+                <span class="banner-pill mono">3D VOLUMETRIC · BOSS TURNS</span>
+                <span class="banner-live mono">GAME #1</span>
+              </div>
+              <div class="game-card-body">
+                <h3>ECHO SURVIVOR · BOSS TURNS</h3>
+                <p class="game-card-desc">Di chuyển 360° bằng Joystick 1 ngón, Auto-aim né quái &amp; đạp 3 vòng Beacon tiếng Anh kích nổ Shockwave! Đánh Bot &amp; Boss theo từng Turn (Turn 1..4 &amp; Apex Titan vô hạn).</p>
+                <div id="card-echo-cefr" class="game-meta mono">A1 · Viper Mk.I · 360° Joystick + Boss theo Turn</div>
+                <div id="card-echo-best" class="game-best mono">Kỷ lục A1: Turn 0 · 0 điểm</div>
+                <div class="card-dual-actions">
+                  <button id="btn-play-echo" class="btn-primary btn-tactile btn-tactile--cefr" type="button">⚡ CHƠI ECHO SURVIVOR</button>
+                  <button id="btn-open-hangar" class="btn-secondary small-btn btn-tactile mono" type="button">🛠 HANGAR</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Game #2: Flash Blitz 60s (Game Show Orange-Gold Banner SVG) -->
+            <article class="game-card arcade-card">
+              <div class="game-card-banner banner-blitz">
+                <svg viewBox="0 0 240 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle cx="190" cy="43" r="30" fill="none" stroke="rgba(255,253,248,0.28)" stroke-width="6"/>
+                  <path d="M190 13 A30 30 0 1 1 163 56" fill="none" stroke="#FFFDF8" stroke-width="6" stroke-linecap="round"/>
+                  <text x="190" y="48" text-anchor="middle" fill="#FFFDF8" font-family="ui-monospace, monospace" font-weight="900" font-size="16">60s</text>
+                  <!-- Bold Lightning Bolt -->
+                  <polygon points="62,10 38,48 56,48 48,78 86,36 66,36" fill="#FFFDF8" stroke="#9A3412" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Fever Stars -->
+                  <polygon points="118,22 122,30 131,31 124,37 126,46 118,41 110,46 112,37 105,31 114,30" fill="#FEF08A"/>
+                  <polygon points="140,52 142,57 148,58 144,61 145,67 140,64 135,67 136,61 132,58 138,57" fill="#FFFDF8" opacity="0.85"/>
+                </svg>
+                <span class="banner-pill mono">PHẢN XẠ · 60 GIÂY</span>
+                <span class="banner-live mono">GAME #2</span>
+              </div>
+              <div class="game-card-body">
+                <h3>FLASH BLITZ 60s</h3>
+                <p class="game-card-desc">Game Show phản xạ 4 đáp án có câu điền khuyết. Đúng +1.5s &amp; Fever Mode x2, sai -2.0s &amp; lưu ngay vào Từ cần ôn.</p>
+                <div id="card-blitz-cefr" class="game-meta mono">A1 · 60 giây · 4 đáp án · Fever x2</div>
+                <div id="card-blitz-best" class="game-best mono">Kỷ lục A1: 0 điểm · Max Streak x0</div>
+                <button id="btn-play-blitz" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">⚡ CHƠI FLASH BLITZ 60s</button>
+              </div>
+            </article>
+
+            <!-- Game #3: Nitro Lexicon (Sunset Canyon Banner SVG) -->
+            <article class="game-card arcade-card">
+              <div class="game-card-banner banner-nitro">
+                <svg viewBox="0 0 240 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- Sunset Sun -->
+                  <circle cx="176" cy="40" r="24" fill="#FFF3B0"/>
+                  <rect x="148" y="45" width="56" height="2.5" fill="#F08A5D"/>
+                  <rect x="148" y="51" width="56" height="3" fill="#DB2777" opacity="0.65"/>
+                  <!-- Canyon Mountains -->
+                  <polygon points="0,70 42,36 86,56 132,32 184,58 240,40 240,86 0,86" fill="#5B2C6F"/>
+                  <polygon points="0,78 70,56 150,70 240,56 240,86 0,86" fill="#2E293A"/>
+                  <line x1="12" y1="74" x2="228" y2="66" stroke="#FDE047" stroke-width="2" stroke-dasharray="10 8"/>
+                  <!-- Rally Car + Nitro Flame -->
+                  <g transform="translate(88,58) rotate(-6)">
+                    <polygon points="-24,0 -44,-5 -38,0 -44,5" fill="#38BDF8"/>
+                    <polygon points="-24,0 -34,-2.5 -34,2.5" fill="#FFFFFF"/>
+                    <polygon points="-22,4 -18,-8 4,-11 22,-2 22,5 -22,5" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+                    <polygon points="-2,-9 7,-9 14,-3 -2,-3" fill="#38BDF8"/>
+                    <rect x="-18" y="-1" width="38" height="2.5" fill="#FACC15"/>
+                    <circle cx="-12" cy="6" r="6" fill="#1E1B2E" stroke="#F8FAFC" stroke-width="2"/>
+                    <circle cx="12" cy="6" r="6" fill="#1E1B2E" stroke="#F8FAFC" stroke-width="2"/>
+                  </g>
+                </svg>
+                <span class="banner-pill mono">2.5D HILL CLIMB · 5 MAP · 4 XE</span>
+                <span class="banner-live mono">GAME #3</span>
+              </div>
+              <div class="game-card-body">
+                <h3>HILL CLIMB LEXICON (2D)</h3>
+                <p class="game-card-desc">Leo dốc Hardcore 2.5D/3D có bùn lầy, đá tảng, băng đen &amp; dốc 45°! Phối hợp BRAKE/GAS để không lật xe hay kẹt dốc, độ 4 bộ phận xe &amp; chinh phục 5 Map!</p>
+                <div id="card-hill-maps" class="map-pills-row"></div>
+                <div id="card-nitro-cefr" class="game-meta mono">Hill Jeep · Thảo Nguyên Xanh · Bằng D</div>
+                <div id="card-nitro-best" class="game-best mono">Kỷ lục Map: 0m · Best A1: 0m</div>
+                <div class="card-dual-actions">
+                  <button id="btn-play-nitro" class="btn-amber btn-tactile btn-tactile--coral" type="button">🚙 CHƠI HILL CLIMB 2D</button>
+                  <button id="btn-open-garage" class="btn-secondary small-btn btn-tactile mono" type="button">🔧 XE &amp; MAP</button>
+                </div>
+                <button id="btn-open-exam-full" class="btn-emerald small-btn btn-tactile btn-tactile--emerald exam-cta-btn" type="button">🎓 THI TIẾNG ANH 15 CÂU (5 ABCD · 5 ĐIỀN TỪ · 5 NGỮ PHÁP)</button>
+                <div class="quick-grid-row">
+                  <button id="btn-open-exam-abcd" class="btn-secondary small-btn mono btn-tactile" type="button">5 ABCD</button>
+                  <button id="btn-open-exam-dict" class="btn-secondary small-btn mono btn-tactile" type="button">5 Dictation</button>
+                  <button id="btn-open-exam-grammar" class="btn-secondary small-btn mono btn-tactile" type="button">5 Ngữ pháp</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Game #4: Word Grid (Scrabble Ivory Tiles Banner SVG) -->
+            <article class="game-card arcade-card">
+              <div class="game-card-banner banner-grid">
+                <svg viewBox="0 0 240 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- 4 3D Ivory Scrabble Tiles: L-E-X-I -->
+                  <g font-family="system-ui, sans-serif" font-weight="900" font-size="22" text-anchor="middle">
+                    <rect x="28" y="25" width="38" height="38" rx="8" fill="#D6C7A9"/>
+                    <rect x="28" y="21" width="38" height="36" rx="8" fill="#FFFBF0"/>
+                    <rect x="76" y="25" width="38" height="38" rx="8" fill="#D6C7A9"/>
+                    <rect x="76" y="21" width="38" height="36" rx="8" fill="#FFFBF0"/>
+                    <rect x="124" y="25" width="38" height="38" rx="8" fill="#D6C7A9"/>
+                    <rect x="124" y="21" width="38" height="36" rx="8" fill="#FFFBF0"/>
+                    <rect x="172" y="25" width="38" height="38" rx="8" fill="#D6C7A9"/>
+                    <rect x="172" y="21" width="38" height="36" rx="8" fill="#FFFBF0"/>
+                    <!-- Mint Highlight Ribbon between tiles & ink -->
+                    <line x1="46" y1="39" x2="192" y2="39" stroke="#34D399" stroke-width="24" stroke-linecap="round" opacity="0.52"/>
+                    <text x="47" y="47" fill="#1D1B2E">L</text>
+                    <text x="95" y="47" fill="#1D1B2E">E</text>
+                    <text x="143" y="47" fill="#1D1B2E">X</text>
+                    <text x="191" y="47" fill="#1D1B2E">I</text>
+                  </g>
+                </svg>
+                <span class="banner-pill mono">Ô CHỮ · 3×3 → 9×9</span>
+                <span class="banner-live mono">GAME #4</span>
+              </div>
+              <div class="game-card-body">
+                <h3>WORD GRID (3×3 · 4×4 · 9×9)</h3>
+                <p class="game-card-desc">Bàn cờ Scrabble nỉ xanh &amp; gạch ngà 3D! Vuốt nối từ vựng 8 hướng ngang/dọc/chéo với 6 màu bút highlight, nút Loa &amp; Hint!</p>
+                <div id="card-grid-cefr" class="game-meta mono">A1 · 3×3 → 4×4 → 9×9 · Nối 8 hướng</div>
+                <div id="card-grid-best" class="game-best mono">Kỷ lục A1: 0 điểm · 0 bảng</div>
+                <button id="btn-play-grid-ladder" class="btn-violet btn-tactile" type="button">🔤 LEO THANG (3×3 → 4×4 → 9×9)</button>
+                <button id="btn-play-grid-daily" class="btn-daily-grid btn-tactile mono" type="button">📅 Thử thách hôm nay (9×9 · +80🪙)</button>
+                <div class="quick-grid-row">
+                  <button id="btn-play-grid-3" class="btn-secondary small-btn mono btn-tactile" type="button">Nhanh 3×3</button>
+                  <button id="btn-play-grid-4" class="btn-secondary small-btn mono btn-tactile" type="button">Nhanh 4×4</button>
+                  <button id="btn-play-grid-9" class="btn-secondary small-btn mono btn-tactile" type="button">Nhanh 9×9</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- TAB 3: NÂNG CẤP & HỒ SƠ -->
+          <section id="tab-profile" class="hub-tab hidden">
+            <div class="stats-strip-6 mono">
+              <div class="stat-chip gold"><span class="chip-label">VÀNG CHUNG</span><strong id="profile-gold-val">0</strong></div>
+              <div class="stat-chip"><span class="chip-label">ĐÃ THUỘC</span><strong id="profile-mastered-val">0/1578</strong></div>
+              <div class="stat-chip"><span class="chip-label">ECHO</span><strong id="profile-echo-best">W0</strong></div>
+              <div class="stat-chip"><span class="chip-label">BLITZ</span><strong id="profile-blitz-best">0</strong></div>
+              <div class="stat-chip"><span class="chip-label">NITRO</span><strong id="profile-nitro-best">0m</strong></div>
+              <div class="stat-chip"><span class="chip-label">GRID</span><strong id="profile-grid-best">0</strong></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">TIẾN ĐỘ 6 CẤP CEFR (ĐÃ MỞ / TỔNG KHO 1.578 TỪ)</div>
+              <div id="profile-cefr-grid" class="cefr-stats-grid"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">MỞ KHÓA KHO TỪ THEO TIER (500 → 900 → 1.200+ 🪙)</div>
+              <div id="hub-tier-shop-list" class="upgrades-list"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">CÀI ĐẶT DÙNG CHUNG CẢ 4 GAME</div>
+              <div class="mode-row">
+                <button id="hub-toggle-hard" class="mode-card btn-tactile" type="button">
+                  <span class="mode-card-title">Chế độ: <strong id="hub-hard-label">Normal</strong></span>
+                  <span class="mode-card-sub">Hard ẩn chữ &amp; thưởng +50% Vàng</span>
+                </button>
+                <button id="hub-toggle-silent" class="mode-card btn-tactile" type="button">
+                  <span class="mode-card-title">Âm thanh: <strong id="hub-silent-label">Bật</strong></span>
+                  <span class="mode-card-sub">Silent tự khóa Hard để luôn có chữ</span>
+                </button>
+              </div>
+              <div class="mode-row" style="margin-top:8px">
+                <button id="hub-toggle-bgm" class="mode-card btn-tactile" type="button">
+                  <span class="mode-card-title">Nhạc nền BGM: <strong id="hub-bgm-label">Bật</strong></span>
+                  <span class="mode-card-sub">Synth 120 BPM tự nhỏ tiếng khi đọc từ</span>
+                </button>
+                <button id="hub-toggle-haptic" class="mode-card btn-tactile" type="button">
+                  <span class="mode-card-title">Rung phản hồi: <strong id="hub-haptic-label">Bật</strong></span>
+                  <span class="mode-card-sub">Rung nhẹ khi trúng đòn / qua Cổng từ</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">HANGAR MÁY BAY · GARAGE XE · BẰNG LÁI TIẾNG ANH</div>
+              <div class="v5-quick-dock">
+                <button id="profile-btn-hangar" class="btn-secondary small-btn btn-tactile" type="button">✈ Hangar (4 Máy Bay)</button>
+                <button id="profile-btn-garage" class="btn-secondary small-btn btn-tactile" type="button">🚙 Garage (4 Xe · 5 Map)</button>
+                <button id="profile-btn-exam" class="btn-emerald small-btn btn-tactile btn-tactile--emerald" type="button">🎓 Thi 15 Câu · <strong id="profile-license-rank">Bằng D</strong></button>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">4 NÂNG CẤP META VĨNH VIỄN (DÙNG CHUNG 4 GAME)</div>
+              <div id="hub-upgrades-list" class="upgrades-list"></div>
+            </div>
+
+            <div class="section-block backup-card">
+              <div class="section-label">SAO LƯU &amp; KHÔI PHỤC TIẾN TRÌNH (SAVE CODE LEXI5)</div>
+              <p class="backup-hint">Tạo mã <code>LEXI5-...</code> hoặc tải file <code>.json</code> để chuyển Vàng, Tier, Máy bay, Xe &amp; Bằng lái sang máy khác an toàn.</p>
+              <div class="backup-row">
+                <button id="btn-backup-generate" class="btn-secondary small-btn btn-tactile" type="button">🔑 Tạo Mã Lưu</button>
+                <button id="btn-backup-copy" class="btn-primary small-btn btn-tactile btn-tactile--cefr" type="button">📋 Copy Mã</button>
+                <button id="btn-backup-download" class="btn-secondary small-btn btn-tactile" type="button">⬇ Tải .json</button>
+              </div>
+              <textarea id="backup-code-output" class="backup-textarea mono" rows="2" readonly placeholder="Bấm 'Tạo Mã Lưu' để xuất mã LEXI5-..."></textarea>
+              <div class="backup-import-row">
+                <input id="backup-code-input" class="backup-input mono" type="text" placeholder="Dán mã LEXI5-... để khôi phục" />
+                <button id="btn-backup-import" class="btn-amber small-btn btn-tactile btn-tactile--coral" type="button">↻ Khôi Phục</button>
+              </div>
+              <label class="backup-file-label btn-secondary small-btn btn-tactile">
+                📂 Nhập từ file .json
+                <input id="backup-file-input" type="file" accept=".json,application/json" hidden />
+              </label>
+              <div id="backup-status-msg" class="backup-status mono hidden"></div>
+            </div>
+
+            <label class="qa-offline-toggle" title="Bật để QA kiểm thử fallback quảng cáo khi mất mạng">
+              <input id="chk-sim-offline" type="checkbox" />
+              <span>Giả lập Offline (QA Test AdMob Fallback)</span>
+            </label>
+          </section>
+        </main>
+
+        <!-- Hub Bottom 3-Tab Bar -->
+        <nav class="hub-bottom-nav" aria-label="Điều hướng chính LexiPlay">
+          <button class="hub-nav-btn active" data-tab="study" type="button">
+            <span class="nav-ico">📘</span>
+            <span>Học (A1–C2)</span>
+          </button>
+          <button class="hub-nav-btn" data-tab="games" type="button">
+            <span class="nav-ico">🎮</span>
+            <span>4 Game Ôn</span>
+          </button>
+          <button class="hub-nav-btn" data-tab="profile" type="button">
+            <span class="nav-ico">⚙</span>
+            <span>Mở Tier &amp; Meta</span>
+          </button>
+        </nav>
+
+        <!-- Tier Unlock Preview Modal -->
+        <div id="tier-unlock-modal" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div id="tier-modal-badge" class="brand-badge mono">CEFR A1 · TIER 2</div>
+            <h2 id="tier-modal-title">Mở Rộng I — 500 🪙</h2>
+            <p id="tier-modal-desc" class="sub-hint"></p>
+            <div class="section-block">
+              <div class="section-label">5 TỪ VỰNG MẪU TRONG GÓI NÀY</div>
+              <div id="tier-modal-samples" class="sample-words-box"></div>
+            </div>
+            <div class="cta-stack">
+              <button id="tier-modal-buy-btn" class="btn-amber btn-tactile btn-tactile--gold" type="button">🔓 Mở khóa ngay</button>
+              <button id="tier-modal-close-btn" class="btn-ghost btn-tactile" type="button">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 2: GAME #1 — ECHO SURVIVOR ==================== -->
+      <div id="view-echo" class="view-layer hidden">
+        <canvas id="echo-canvas" width="450" height="800"></canvas>
+
+        <div id="echo-hud-overlay" class="hidden" aria-hidden="true">
+          <header id="hud-topbar" class="tactile-hud-bar">
+            <div class="hud-hp-wrap">
+              <div class="hp-bar-track">
+                <div id="echo-hp-fill" class="hp-bar-fill"></div>
+                <div id="echo-shield-fill" class="shield-bar-fill"></div>
+                <span id="echo-hp-text" class="mono">100/100</span>
+              </div>
+              <div id="echo-lv-tag" class="mono">LV 1</div>
+            </div>
+            <div class="hud-wave-wrap">
+              <div id="echo-wave-label">A1 · W01</div>
+              <div id="echo-timer-label" class="mono">00:45</div>
+            </div>
+            <div class="hud-right-wrap">
+              <div id="echo-combo-badge" class="mono hidden">x2</div>
+              <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="echo-gold-val">0</span></div>
+              <button id="echo-btn-pause" class="icon-btn btn-tactile" type="button" aria-label="Tạm dừng">❚❚</button>
+            </div>
+          </header>
+
+          <div id="hud-xp-track"><div id="echo-xp-fill"></div></div>
+
+          <section id="echo-vocab-card" class="vocab-card tactile-hud-card" aria-live="polite">
+            <div class="vocab-left">
+              <div class="vocab-top-row">
+                <span id="echo-vocab-word">READY...</span>
+                <span id="echo-vocab-review-tag" class="mini-tag hidden">ÔN LẠI</span>
+              </div>
+              <div id="echo-vocab-sub">Nghe và lướt vào Đá Năng Lượng đúng</div>
+              <div id="echo-vocab-feedback" class="vocab-feedback hidden"></div>
+            </div>
+            <div class="vocab-controls">
+              <button id="echo-btn-replay" class="speaker-btn btn-tactile btn-tactile--cefr" type="button" aria-label="Nghe lại">
+                <span class="speaker-ring ring-1"></span><span class="speaker-ring ring-2"></span>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+              </button>
+              <div class="mode-pills">
+                <button id="echo-btn-silent" class="pill-btn" type="button">AUDIO</button>
+                <button id="echo-btn-hard" class="pill-btn" type="button">NORM</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="echo-screen-pause" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono">ECHO SURVIVOR · PAUSED</div>
+            <h2>Tạm Dừng</h2>
+            <div id="echo-pause-summary" class="pause-summary mono"></div>
+            <div class="section-block">
+              <div class="section-label">KỸ NĂNG TRONG TRẬN</div>
+              <div id="echo-pause-skills" class="skills-chip-wrap">Chưa có kỹ năng nào</div>
+            </div>
+            <div class="cta-stack">
+              <button id="echo-btn-resume" class="btn-primary btn-tactile btn-tactile--cefr" type="button">Tiếp tục chiến đấu</button>
+              <button id="echo-btn-pause-restart" class="btn-secondary btn-tactile" type="button">Chơi lại từ Wave 1</button>
+              <button id="echo-btn-pause-hub" class="btn-ghost btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="echo-screen-levelup" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="brand-badge mono">SIGNAL AMPLIFIED</div>
+            <h2 id="echo-levelup-title">LÊN CẤP! · LV 2</h2>
+            <p class="sub-hint">Chọn 1 trong 3 kỹ năng Roguelite</p>
+            <div id="echo-skill-choices" class="skill-choices"></div>
+            <button id="echo-btn-reroll" class="btn-ad btn-tactile btn-tactile--gold" type="button">↻ Đổi 3 kỹ năng (Xem Ad · 1 lần/cấp)</button>
+          </div>
+        </div>
+
+        <div id="echo-screen-revive" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono danger">HP CRITICAL · 0/100</div>
+            <h2>Cơ Hội Hồi Sinh</h2>
+            <p class="sub-hint">Hồi <strong>80% HP</strong>, xóa sạch toàn bộ đạn địch và bất tử <strong>2.5s</strong> (1 lần/trận).</p>
+            <div class="cta-stack">
+              <button id="echo-btn-revive-ad" class="btn-primary btn-tactile btn-tactile--cefr" type="button">⚡ Hồi sinh ngay (Xem Ad)</button>
+              <button id="echo-btn-revive-skip" class="btn-ghost btn-tactile" type="button">Bỏ qua → Xem tổng kết</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="echo-screen-gameover" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="go-header">
+              <div class="brand-badge mono danger">ECHO SURVIVOR · BOSS TURNS</div>
+              <h2>KẾT THÚC TRẬN</h2>
+              <div id="echo-go-badges" class="go-badges"></div>
+            </div>
+            <div class="go-stats-grid mono">
+              <div class="go-stat"><span>WAVE</span><strong id="echo-go-wave">A1 · W1</strong></div>
+              <div class="go-stat"><span>ĐIỂM</span><strong id="echo-go-score">0</strong></div>
+              <div class="go-stat"><span>HẠ GỤC</span><strong id="echo-go-kills">0</strong></div>
+              <div class="go-stat"><span>MAX COMBO</span><strong id="echo-go-combo">x0</strong></div>
+              <div class="go-stat"><span>TỪ ĐÚNG</span><strong id="echo-go-words">0</strong></div>
+              <div class="go-stat gold"><span>VÀNG NHẬN</span><strong id="echo-go-gold">+0</strong></div>
+            </div>
+            <button id="echo-btn-double-gold" class="btn-ad btn-tactile btn-tactile--gold" type="button">🪙 x2 Vàng trận này (Xem Ad)</button>
+            <div class="section-block">
+              <div class="section-label">ÔN NHANH TỪ VỪA SAI (ĐÃ LƯU VÀO CẦN ÔN)</div>
+              <div id="echo-go-review" class="review-list"></div>
+            </div>
+            <div class="cta-stack">
+              <div class="go-actions">
+                <button id="echo-btn-go-replay" class="btn-primary btn-tactile btn-tactile--cefr" type="button">Bay lại</button>
+                <button id="echo-btn-go-hangar" class="btn-amber btn-tactile btn-tactile--coral" type="button">🛠 Hangar Máy Bay</button>
+              </div>
+              <div class="go-actions">
+                <button id="echo-btn-go-blitz" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">Sang Flash Blitz</button>
+                <button id="echo-btn-go-hub" class="btn-secondary btn-tactile" type="button">← Về Hub</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 3: GAME #2 — FLASH BLITZ 60s (GAME SHOW) ==================== -->
+      <div id="view-blitz" class="view-layer hidden">
+        <div id="blitz-stage" class="blitz-shell blitz-stage">
+          <header class="blitz-topbar">
+            <div class="blitz-top-left">
+              <span id="blitz-level-badge" class="brand-badge mono">CEFR A1</span>
+              <span id="blitz-streak-badge" class="blitz-streak mono">STREAK 0</span>
+            </div>
+            <div class="blitz-top-right">
+              <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="blitz-gold-val">0</span></div>
+              <button id="blitz-btn-pause" class="icon-btn btn-tactile" type="button" aria-label="Tạm dừng">❚❚</button>
+            </div>
+          </header>
+
+          <div class="blitz-meter-row">
+            <div class="blitz-score-box mono"><span>ĐIỂM</span><strong id="blitz-score-val">0</strong></div>
+            <div class="blitz-timer-box">
+              <div class="blitz-timer-head mono"><span>THỜI GIAN</span><strong id="blitz-timer-text">60.0s</strong></div>
+              <div class="blitz-timer-track"><div id="blitz-timer-fill" class="blitz-timer-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="blitz-fever-bar" aria-label="Thanh nạp Fever Mode">
+            <div id="blitz-fever-fill" class="blitz-fever-fill" style="width:0%"></div>
+          </div>
+
+          <div class="blitz-feedback-zone">
+            <div id="blitz-fever-banner" class="blitz-fever fever-badge hidden mono">🔥 FEVER ×2 ĐIỂM</div>
+            <button id="blitz-btn-freeze" class="btn-freeze small-btn btn-tactile mono" type="button" disabled>❄ Đóng băng 5s (0)</button>
+            <div id="blitz-delta-float" class="blitz-delta mono"></div>
+          </div>
+
+          <div class="blitz-card-stage">
+          <section id="blitz-prompt-card" class="blitz-prompt-card blitz-q-card" aria-live="polite">
+            <div class="blitz-prompt-top">
+              <div class="blitz-word-col">
+                <div id="blitz-word-text" class="blitz-word">ADD</div>
+                <div id="blitz-phonetic-text" class="blitz-phonetic mono">/æd/</div>
+              </div>
+              <div class="vocab-controls">
+                <button id="blitz-btn-replay" class="speaker-btn btn-tactile btn-tactile--cefr" type="button" aria-label="Nghe lại">
+                  <span class="speaker-ring ring-1"></span><span class="speaker-ring ring-2"></span>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                </button>
+                <div class="mode-pills">
+                  <button id="blitz-btn-silent" class="pill-btn" type="button">AUDIO</button>
+                  <button id="blitz-btn-hard" class="pill-btn" type="button">NORM</button>
+                </div>
+              </div>
+            </div>
+            <div id="blitz-cloze-example" class="blitz-cloze">“Please _____ two numbers on the board.”</div>
+          </section>
+          </div>
+
+          <div id="blitz-choices" class="blitz-choices">
+            <button id="blitz-opt-0" class="blitz-opt-btn opt-slot-0 btn-tactile" type="button"></button>
+            <button id="blitz-opt-1" class="blitz-opt-btn opt-slot-1 btn-tactile" type="button"></button>
+            <button id="blitz-opt-2" class="blitz-opt-btn opt-slot-2 btn-tactile" type="button"></button>
+            <button id="blitz-opt-3" class="blitz-opt-btn opt-slot-3 btn-tactile" type="button"></button>
+          </div>
+          <div class="blitz-foot-hint mono">Phím 1–4 chọn nhanh · Space nghe lại · P tạm dừng</div>
+        </div>
+
+        <div id="blitz-screen-pause" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono">FLASH BLITZ · PAUSED</div>
+            <h2>Tạm Dừng</h2>
+            <div id="blitz-pause-summary" class="pause-summary mono"></div>
+            <div class="cta-stack">
+              <button id="blitz-btn-resume" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">Tiếp tục</button>
+              <button id="blitz-btn-pause-restart" class="btn-secondary btn-tactile" type="button">Chơi lại từ 60s</button>
+              <button id="blitz-btn-pause-hub" class="btn-ghost btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="blitz-screen-overtime" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono danger">TIME UP · 0.0s</div>
+            <h2>Hết Giờ! Bù Thêm +15s?</h2>
+            <p id="blitz-overtime-score" class="sub-hint"></p>
+            <div class="cta-stack">
+              <button id="blitz-btn-overtime-ad" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">⏱ Bù giờ +15 giây (Xem Ad)</button>
+              <button id="blitz-btn-overtime-skip" class="btn-ghost btn-tactile" type="button">Bỏ qua → Xem tổng kết</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="blitz-screen-gameover" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="go-header">
+              <div class="brand-badge mono">FLASH BLITZ 60s · FINISHED</div>
+              <h2>KẾT QUẢ PHẢN XẠ</h2>
+              <div id="blitz-go-badges" class="go-badges"></div>
+            </div>
+            <div class="go-stats-grid mono">
+              <div class="go-stat"><span>ĐIỂM</span><strong id="blitz-go-score">0</strong></div>
+              <div class="go-stat"><span>BEST CẤP</span><strong id="blitz-go-best">0</strong></div>
+              <div class="go-stat"><span>MAX STREAK</span><strong id="blitz-go-streak">x0</strong></div>
+              <div class="go-stat"><span>TRẢ LỜI ĐÚNG</span><strong id="blitz-go-correct">0</strong></div>
+              <div class="go-stat"><span>CHÍNH XÁC</span><strong id="blitz-go-acc">100%</strong></div>
+              <div class="go-stat gold"><span>VÀNG NHẬN</span><strong id="blitz-go-gold">+0</strong></div>
+            </div>
+            <button id="blitz-btn-double-gold" class="btn-ad btn-tactile btn-tactile--gold" type="button">🪙 x2 Vàng trận này (Xem Ad)</button>
+            <div class="section-block">
+              <div class="section-label">ÔN NHANH TỪ VỪA SAI (ĐÃ LƯU VÀO CẦN ÔN)</div>
+              <div id="blitz-go-review" class="review-list"></div>
+            </div>
+            <div class="cta-stack">
+              <div class="go-actions">
+                <button id="blitz-btn-go-replay" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">Chơi lại</button>
+                <button id="blitz-btn-go-echo" class="btn-primary btn-tactile btn-tactile--cefr" type="button">Đổi sang Echo Survivor</button>
+              </div>
+              <button id="blitz-btn-go-hub" class="btn-secondary btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 4: GAME #3 — NITRO LEXICON (SUNSET CANYON) ==================== -->
+      <div id="view-nitro" class="view-layer hidden">
+        <canvas id="nitro-canvas" width="450" height="800"></canvas>
+
+        <div class="nitro-hud-overlay">
+          <header id="nitro-topbar" class="game-topbar tactile-hud-bar">
+            <div class="hud-hp-wrap">
+              <div class="hp-bar-track fuel-track">
+                <div id="nitro-fuel-fill" class="fuel-bar-fill"></div>
+                <span id="nitro-fuel-text" class="mono">⛽ 100%</span>
+              </div>
+            </div>
+            <div class="hud-wave-wrap">
+              <div id="nitro-dist-label" class="nitro-dist mono">A1 · 0m</div>
+              <div id="nitro-speed-label" class="nitro-speed mono">60 km/h</div>
+            </div>
+            <div class="hud-right-wrap">
+              <div id="nitro-combo-badge" class="mono hidden combo-pill">x2</div>
+              <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="nitro-gold-val">0</span></div>
+              <button id="nitro-btn-pause" class="icon-btn btn-tactile" type="button" aria-label="Tạm dừng">❚❚</button>
+            </div>
+          </header>
+
+          <section id="nitro-vocab-card" class="vocab-card tactile-hud-card rider-info-card" aria-live="polite">
+            <div class="vocab-left">
+              <div class="vocab-top-row">
+                <span id="nitro-vocab-word" class="nitro-word">THẢO NGUYÊN XANH · HILL JEEP</span>
+              </div>
+              <div id="nitro-vocab-sub" class="nitro-sub">Giữ GAS leo dốc · BRAKE giữ thăng bằng trên không · Ăn Bình Xăng ⛽!</div>
+              <div id="nitro-vocab-feedback" class="vocab-feedback hidden"></div>
+            </div>
+            <div class="vocab-controls">
+              <button id="nitro-btn-replay" class="speaker-btn btn-tactile btn-tactile--cefr" type="button" aria-label="Nghe lại từ vựng">
+                <span class="speaker-ring ring-1"></span><span class="speaker-ring ring-2"></span>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+              </button>
+              <div class="mode-pills">
+                <button id="nitro-btn-silent" class="pill-btn" type="button">AUDIO</button>
+                <button id="nitro-btn-hard" class="pill-btn" type="button">NORM</button>
+              </div>
+            </div>
+          </section>
+
+          <div class="hill-pedals">
+            <button id="nitro-btn-brake" class="hill-pedal brake btn-tactile" type="button">
+              <span class="pedal-label mono">BRAKE</span>
+              <small class="mono">PHANH / LÙI (A · ←)</small>
+            </button>
+            <button id="nitro-btn-gas" class="hill-pedal gas btn-tactile" type="button">
+              <span class="pedal-label mono">GAS</span>
+              <small class="mono">GA / BỐC ĐẦU (D · →)</small>
+            </button>
+          </div>
+        </div>
+
+        <div id="nitro-screen-pause" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono">HILL CLIMB 2D · PAUSED</div>
+            <h2>Tạm Dừng</h2>
+            <div id="nitro-pause-summary" class="pause-summary mono"></div>
+            <div class="cta-stack">
+              <button id="nitro-btn-resume" class="btn-amber btn-tactile btn-tactile--coral" type="button">Tiếp tục leo dốc</button>
+              <button id="nitro-btn-pause-restart" class="btn-secondary btn-tactile" type="button">Chạy lại từ 0m</button>
+              <button id="nitro-btn-pause-hub" class="btn-ghost btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="nitro-screen-refuel" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono danger">HILL CLIMB · HẾT LƯỢT</div>
+            <h2 id="nitro-refuel-title">Dựng Xe &amp; Đổ Đầy Xăng?</h2>
+            <p id="nitro-refuel-stats" class="sub-hint"></p>
+
+            <!-- v9.0 Free Vocab Revive (0 Interrupt during driving, ONLY when crashed/empty!) -->
+            <div id="nitro-revive-vocab-box" class="revive-vocab-box">
+              <div class="revive-vocab-head mono">⚡ HỒI SINH MIỄN PHÍ — CHỌN ĐÚNG NGHĨA!</div>
+              <div class="revive-vocab-word-row">
+                <strong id="nitro-revive-word" class="revive-word">BRIDGE</strong>
+                <button id="nitro-revive-speak" class="speaker-btn small-speak btn-tactile" type="button" aria-label="Nghe từ">🔊</button>
+              </div>
+              <div class="gate-choice-grid">
+                <button id="nitro-revive-opt-0" class="gate-opt-btn left btn-tactile" type="button">Nghĩa A</button>
+                <button id="nitro-revive-opt-1" class="gate-opt-btn right btn-tactile" type="button">Nghĩa B</button>
+              </div>
+              <div id="nitro-revive-feedback" class="revive-vocab-fb hidden"></div>
+            </div>
+
+            <div class="cta-stack">
+              <button id="nitro-btn-refuel-ad" class="btn-amber btn-tactile btn-tactile--coral" type="button">⛽ Hồi sinh + Đầy 100% Xăng (Xem Ad)</button>
+              <button id="nitro-btn-refuel-skip" class="btn-ghost btn-tactile" type="button">Bỏ qua → Xem tổng kết</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="nitro-screen-gameover" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="go-header">
+              <div class="brand-badge mono danger">HILL CLIMB 2D · RUN FINISHED</div>
+              <h2>TỔNG KẾT LEO DỐC</h2>
+              <div id="nitro-go-badges" class="go-badges"></div>
+            </div>
+            <div class="go-stats-grid mono">
+              <div class="go-stat"><span>QUÃNG ĐƯỜNG</span><strong id="nitro-go-dist">0m</strong></div>
+              <div class="go-stat"><span>BEST MAP</span><strong id="nitro-go-best">0m</strong></div>
+              <div class="go-stat"><span>ĐIỂM</span><strong id="nitro-go-score">0</strong></div>
+              <div class="go-stat"><span>BEST AIR</span><strong id="nitro-go-combo">0.0s</strong></div>
+              <div class="go-stat"><span>SỐ FLIP</span><strong id="nitro-go-words">0</strong></div>
+              <div class="go-stat gold"><span>VÀNG NHẬN</span><strong id="nitro-go-gold">+0</strong></div>
+            </div>
+            <button id="nitro-btn-double-gold" class="btn-ad btn-tactile btn-tactile--gold" type="button">🪙 x2 Vàng chuyến leo dốc (Xem Ad)</button>
+            <div class="section-block">
+              <div class="section-label">📖 3 TỪ VỪA GẶP TRONG CHUYẾN ĐI (BẤM 🔊 NGHE LẠI)</div>
+              <div id="nitro-go-words-review" class="review-list"></div>
+            </div>
+            <div class="cta-stack">
+              <div class="go-actions">
+                <button id="nitro-btn-go-replay" class="btn-amber btn-tactile btn-tactile--coral" type="button">Chạy lại</button>
+                <button id="nitro-btn-go-garage" class="btn-secondary btn-tactile" type="button">🔧 Đổi Xe &amp; Map</button>
+              </div>
+              <button id="nitro-btn-go-exam" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">🎓 Thi Tiếng Anh 15 Câu (Mở Map/Xe &amp; Nâng Cấp)</button>
+              <div class="go-actions">
+                <button id="nitro-btn-go-grid" class="btn-violet btn-tactile" type="button">Sang Word Grid</button>
+                <button id="nitro-btn-go-hub" class="btn-ghost btn-tactile" type="button">← Về Hub</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 5: GAME #4 — WORD GRID (SCRABBLE IVORY) ==================== -->
+      <div id="view-grid" class="view-layer hidden">
+        <div class="grid-shell">
+          <header class="grid-topbar">
+            <div class="grid-top-left">
+              <span id="grid-level-badge" class="brand-badge mono">CEFR A1</span>
+              <span id="grid-size-badge" class="grid-size-pill mono">3×3 · LEO THANG</span>
+            </div>
+            <div class="grid-top-right">
+              <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="grid-gold-val">0</span></div>
+              <button id="grid-btn-pause" class="icon-btn btn-tactile" type="button" aria-label="Tạm dừng">❚❚</button>
+            </div>
+          </header>
+
+          <div class="blitz-meter-row compact-meter">
+            <div class="blitz-score-box mono"><span>ĐIỂM</span><strong id="grid-score-val">0</strong></div>
+            <div class="blitz-timer-box">
+              <div class="blitz-timer-head mono"><span>THỜI GIAN</span><strong id="grid-timer-text">45.0s</strong></div>
+              <div class="blitz-timer-track"><div id="grid-timer-fill" class="blitz-timer-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="grid-action-bar">
+            <button id="grid-btn-hint" class="seg-btn hint-btn mono btn-tactile" type="button">💡 Hint (2)</button>
+            <div class="grid-mode-pills">
+              <button id="grid-btn-silent" class="pill-btn" type="button">AUDIO</button>
+              <button id="grid-btn-hard" class="pill-btn" type="button">NORM</button>
+            </div>
+          </div>
+
+          <div id="grid-clue-list" class="grid-clue-list"></div>
+
+          <div id="grid-preview-pill" class="grid-preview-pill mono">Vuốt ngang, dọc hoặc chéo 8 hướng để nối từ</div>
+
+          <div id="grid-canvas-wrap" class="grid-canvas-wrap scrabble-frame">
+            <canvas id="grid-canvas" width="420" height="420"></canvas>
+          </div>
+        </div>
+
+        <div id="grid-screen-pause" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono">WORD GRID · PAUSED</div>
+            <h2>Tạm Dừng</h2>
+            <div id="grid-pause-summary" class="pause-summary mono"></div>
+            <div class="cta-stack">
+              <button id="grid-btn-resume" class="btn-violet btn-tactile" type="button">Tiếp tục tìm từ</button>
+              <button id="grid-btn-pause-restart" class="btn-secondary btn-tactile" type="button">Chơi lại từ đầu</button>
+              <button id="grid-btn-pause-hub" class="btn-ghost btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="grid-screen-overtime" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel compact-panel">
+            <div class="brand-badge mono danger">TIME UP · 0.0s</div>
+            <h2>Hết Giờ! Bù Thêm +20s?</h2>
+            <p id="grid-overtime-stats" class="sub-hint"></p>
+            <div class="cta-stack">
+              <button id="grid-btn-overtime-ad" class="btn-violet btn-tactile" type="button">⏱ Bù giờ +20 giây (Xem Ad)</button>
+              <button id="grid-btn-overtime-skip" class="btn-ghost btn-tactile" type="button">Bỏ qua → Xem tổng kết</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="grid-screen-gameover" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="go-header">
+              <div class="brand-badge mono">WORD GRID · FINISHED</div>
+              <h2>TỔNG KẾT TÌM TỪ</h2>
+              <div id="grid-go-badges" class="go-badges"></div>
+            </div>
+            <div class="go-stats-grid mono">
+              <div class="go-stat"><span>ĐIỂM</span><strong id="grid-go-score">0</strong></div>
+              <div class="go-stat"><span>BEST CẤP</span><strong id="grid-go-best">0</strong></div>
+              <div class="go-stat"><span>SỐ BẢNG</span><strong id="grid-go-boards">0</strong></div>
+              <div class="go-stat"><span>TỪ TÌM ĐƯỢC</span><strong id="grid-go-words">0</strong></div>
+              <div class="go-stat"><span>MAX COMBO</span><strong id="grid-go-combo">x0</strong></div>
+              <div class="go-stat gold"><span>VÀNG NHẬN</span><strong id="grid-go-gold">+0</strong></div>
+            </div>
+            <button id="grid-btn-double-gold" class="btn-ad btn-tactile btn-tactile--gold" type="button">🪙 x2 Vàng trận này (Xem Ad)</button>
+            <div class="section-block">
+              <div class="section-label">ÔN NHANH TỪ CHƯA TÌM RA (ĐÃ LƯU VÀO CẦN ÔN)</div>
+              <div id="grid-go-review" class="review-list"></div>
+            </div>
+            <div class="cta-stack">
+              <div class="go-actions">
+                <button id="grid-btn-go-replay" class="btn-violet btn-tactile" type="button">Chơi lại</button>
+                <button id="grid-btn-go-nitro" class="btn-amber btn-tactile btn-tactile--coral" type="button">Đổi sang Nitro Lexicon</button>
+              </div>
+              <button id="grid-btn-go-hub" class="btn-secondary btn-tactile" type="button">← Về LexiPlay Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 6: KỲ THI TIẾNG ANH 15 CÂU (LICENSE EXAM) ==================== -->
+      <div id="view-exam" class="view-layer hidden">
+        <div class="exam-shell">
+          <header class="exam-topbar">
+            <span id="exam-stage-badge" class="brand-badge mono">A1 · CHẶNG 1 · ABCD</span>
+            <div class="exam-top-right">
+              <span id="exam-score-pill" class="hud-gold-pill mono">Đúng 0/15</span>
+              <button id="exam-btn-quit" class="icon-btn btn-tactile" type="button" aria-label="Thoát kỳ thi">✕</button>
+            </div>
+          </header>
+
+          <div class="exam-prog-wrap">
+            <div class="exam-prog-head mono"><span id="exam-progress-text">Câu 1 / 15</span><span>Đậu ≥ 11/15 → Lên Bằng Lái</span></div>
+            <div class="study-prog-track"><div id="exam-progress-fill" class="study-prog-fill"></div></div>
+          </div>
+
+          <section id="exam-body-card" class="exam-card">
+            <!-- Stage 1: ABCD -->
+            <div id="exam-stage-abcd" class="exam-stage">
+              <div class="exam-prompt-row">
+                <div>
+                  <div id="exam-abcd-prompt" class="exam-prompt-big">ADD</div>
+                  <div id="exam-abcd-sub" class="exam-prompt-sub mono">/æd/</div>
+                </div>
+                <button id="exam-abcd-speak" class="speaker-btn btn-tactile btn-tactile--cefr" type="button" aria-label="Nghe phát âm">🔊</button>
+              </div>
+              <div id="exam-abcd-choices" class="blitz-choices"></div>
+            </div>
+
+            <!-- Stage 2: Dictation -->
+            <div id="exam-stage-dict" class="exam-stage hidden">
+              <div id="exam-dict-meaning" class="exam-dict-meaning">Nghĩa: cộng thêm</div>
+              <div id="exam-dict-hint" class="exam-dict-hint mono">Gợi ý: A _ _</div>
+              <div class="exam-audio-row">
+                <button id="exam-dict-speak" class="btn-primary small-btn btn-tactile btn-tactile--cefr" type="button">🔊 Nghe chuẩn (1.0×)</button>
+                <button id="exam-dict-speak-slow" class="btn-secondary small-btn btn-tactile" type="button">🐢 Nghe chậm (0.7×)</button>
+              </div>
+              <div class="exam-dict-form">
+                <input id="exam-dict-input" class="exam-input mono" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Gõ chính tả từ tiếng Anh..." />
+                <button id="exam-dict-submit" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">Kiểm Tra Chính Tả ✓</button>
+              </div>
+              <div id="exam-dict-diff" class="exam-diff-box hidden"></div>
+            </div>
+
+            <!-- Stage 3: Random CEFR Grammar ABCD + Instant Vietnamese Explanation -->
+            <div id="exam-stage-grammar" class="exam-stage hidden">
+              <div id="exam-grammar-badge" class="exam-grammar-badge">
+                <span class="egb-tag mono">GRAMMAR</span>
+                <span class="egb-cefr mono">A1</span>
+                <span class="egb-topic">Present Simple</span>
+              </div>
+              <div id="exam-grammar-prompt" class="exam-grammar-prompt">She <span id="exam-grammar-blank" class="exam-grammar-blank">_____</span> to school every day.</div>
+              <div id="exam-grammar-choices" class="blitz-choices"></div>
+              <div id="exam-grammar-explain" class="exam-grammar-explain hidden"></div>
+            </div>
+
+            <div id="exam-feedback-banner" class="exam-feedback hidden"></div>
+            <button id="exam-btn-next" class="btn-primary btn-tactile btn-tactile--cefr hidden" type="button">Câu Tiếp Theo →</button>
+          </section>
+        </div>
+
+        <!-- Exam Summary Modal -->
+        <div id="exam-screen-summary" class="modal-screen hidden" aria-hidden="true">
+          <div class="panel">
+            <div class="go-header">
+              <div id="exam-sum-badge" class="brand-badge mono">KẾT QUẢ KỲ THI</div>
+              <h2 id="exam-sum-title">HOÀN THÀNH KỲ THI</h2>
+              <p id="exam-sum-sub" class="sub-hint"></p>
+            </div>
+            <div class="go-stats-grid mono">
+              <div class="go-stat"><span>TỔNG ĐIỂM</span><strong id="exam-sum-score">0/15</strong></div>
+              <div class="go-stat"><span>BẰNG LÁI</span><strong id="exam-sum-rank">HẠNG D</strong></div>
+              <div class="go-stat"><span>CHẶNG ABCD</span><strong id="exam-sum-abcd">0/5</strong></div>
+              <div class="go-stat"><span>DICTATION</span><strong id="exam-sum-dict">0/5</strong></div>
+              <div class="go-stat"><span>NGỮ PHÁP</span><strong id="exam-sum-grammar">0/5</strong></div>
+              <div class="go-stat gold"><span>THƯỞNG</span><strong id="exam-sum-gold">+0🪙</strong></div>
+            </div>
+            <div class="section-block">
+              <div class="section-label">CÂU CẦN ÔN LẠI (TỪ VỰNG &amp; NGỮ PHÁP)</div>
+              <div id="exam-sum-missed" class="review-list"></div>
+            </div>
+            <div class="cta-stack">
+              <div class="go-actions">
+                <button id="exam-btn-sum-garage" class="btn-amber btn-tactile btn-tactile--coral" type="button">🔧 Mở Garage Xe</button>
+                <button id="exam-btn-sum-rider" class="btn-primary btn-tactile btn-tactile--cefr" type="button">🚙 Chạy Hill Climb 2D</button>
+              </div>
+              <div class="go-actions">
+                <button id="exam-btn-sum-retry" class="btn-secondary btn-tactile" type="button">Thi lại</button>
+                <button id="exam-btn-sum-hub" class="btn-ghost btn-tactile" type="button">← Về Hub</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODAL: HANGAR 4 MÁY BAY (GAME #1) ==================== -->
+      <div id="modal-hangar" class="modal-screen hidden" aria-hidden="true">
+        <div class="panel vehicle-panel">
+          <div class="vehicle-panel-head">
+            <div>
+              <div class="brand-badge mono">ECHO SURVIVOR · HANGAR</div>
+              <h2>Kho 4 Máy Bay Chiến Đấu</h2>
+            </div>
+            <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="hangar-gold-val">0</span></div>
+          </div>
+          <div id="hangar-planes-list" class="vehicle-grid"></div>
+          <div class="section-block">
+            <div class="section-label">NÂNG CẤP CHỈ SỐ MÁY BAY ĐANG CHỌN (LV.1–5)</div>
+            <div id="hangar-stats-box" class="upgrades-list"></div>
+          </div>
+          <div class="cta-stack">
+            <button id="hangar-btn-play" class="btn-primary btn-tactile btn-tactile--cefr" type="button">⚡ Xuất Kích Echo Survivor!</button>
+            <button id="hangar-btn-close" class="btn-ghost btn-tactile" type="button">Đóng Hangar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODAL: GARAGE 4 XE + 5 MAP ĐỊA HÌNH (GAME #3) ==================== -->
+      <div id="modal-garage" class="modal-screen hidden" aria-hidden="true">
+        <div class="panel vehicle-panel">
+          <div class="vehicle-panel-head">
+            <div>
+              <div id="garage-license-badge" class="brand-badge mono">BẰNG LÁI HẠNG D · MAX LV.3</div>
+              <h2>Garage 4 Xe &amp; 5 Map Địa Hình</h2>
+            </div>
+            <div class="hud-gold-pill mono"><span class="coin-dot"></span><span id="garage-gold-val">0</span></div>
+          </div>
+          <div class="section-block">
+            <div class="section-label">CHỌN / MỞ KHÓA 5 MAP ĐỊA HÌNH</div>
+            <div id="garage-maps-list" class="vehicle-grid"></div>
+          </div>
+          <div class="section-block">
+            <div class="section-label">CHỌN / MUA 4 DÒNG XE LEO DỐC</div>
+            <div id="garage-bikes-list" class="vehicle-grid"></div>
+          </div>
+          <div class="section-block">
+            <div class="section-label">NÂNG CẤP 4 BỘ PHẬN XE ĐANG CHỌN (LV.1–5)</div>
+            <div id="garage-stats-box" class="upgrades-list"></div>
+          </div>
+          <div class="cta-stack">
+            <button id="garage-btn-exam" class="btn-emerald btn-tactile btn-tactile--emerald" type="button">🎓 Thi Tiếng Anh 15 Câu (Thăng Hạng Bằng Lái)</button>
+            <div class="go-actions">
+              <button id="garage-btn-play" class="btn-amber btn-tactile btn-tactile--coral" type="button">🚙 Chạy Hill Climb!</button>
+              <button id="garage-btn-close" class="btn-ghost btn-tactile" type="button">Đóng Garage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== v9.0 MODAL: CUSTOM CLASSROOM WORD DECK ==================== -->
+      <div id="modal-custom-deck" class="modal-screen hidden" aria-hidden="true">
+        <div class="panel vehicle-panel">
+          <div class="brand-badge mono">📚 KHO TỪ LỚP HỌC · 100% OFFLINE</div>
+          <h2>Bộ Từ Vựng Riêng</h2>
+          <p class="sub-hint">Dán danh sách mỗi dòng 1 từ theo dạng <code>word - nghĩa</code> hoặc <code>word, nghĩa</code> (tối thiểu 4, tối đa 100 từ). Khi bật, cả Flashcard &amp; 4 Game sẽ dùng bộ từ này!</p>
+          <input id="cd-name-input" class="backup-input" type="text" placeholder="Tên bộ từ (VD: Unit 5 - Lớp 10A)" value="Bộ từ lớp học" />
+          <textarea id="cd-text-input" class="custom-deck-textarea mono" rows="6" placeholder="airport - sân bay&#10;schedule - lịch trình&#10;departure - khởi hành&#10;passenger - hành khách"></textarea>
+          <label class="qa-offline-toggle">
+            <input id="cd-enable-chk" type="checkbox" />
+            <span>Bật chơi bằng Bộ từ riêng trên Flashcard &amp; 4 Game</span>
+          </label>
+          <div id="cd-status" class="backup-status mono hidden"></div>
+          <div class="cta-stack">
+            <button id="cd-btn-save" class="btn-primary btn-tactile btn-tactile--cefr" type="button">💾 Lưu &amp; Bật Bộ Từ Riêng</button>
+            <div class="go-actions">
+              <button id="cd-btn-clear" class="btn-secondary small-btn btn-tactile" type="button">🗑 Xóa / Tắt</button>
+              <button id="cd-btn-close" class="btn-ghost small-btn btn-tactile" type="button">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== v9.0 MODAL: LOGIN STREAK 7 DAYS ==================== -->
+      <div id="modal-streak" class="modal-screen hidden" aria-hidden="true">
+        <div class="panel compact-panel">
+          <div id="streak-day-badge" class="brand-badge mono">🎁 CHUỖI ĐIỂM DANH · NGÀY 1/7</div>
+          <h2>Quà Điểm Danh 7 Ngày</h2>
+          <p class="sub-hint">Đăng nhập liên tục nhận thưởng tăng dần đến <strong>+300🪙 + Buff x1.5 Vàng</strong> ở Ngày 7!</p>
+          <div id="streak-days-grid" class="streak-grid mono"></div>
+          <div class="cta-stack">
+            <button id="streak-btn-claim" class="btn-amber btn-tactile btn-tactile--coral" type="button">🎁 Nhận Quà Hôm Nay</button>
+            <button id="streak-btn-close" class="btn-ghost btn-tactile" type="button">Đóng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== v9.0 MODAL: 8 ACHIEVEMENTS ==================== -->
+      <div id="modal-achievements" class="modal-screen hidden" aria-hidden="true">
+        <div class="panel vehicle-panel">
+          <div id="ach-summary-badge" class="brand-badge mono">🏆 THÀNH TỰU · 0/8</div>
+          <h2>Bảng 8 Thành Tựu</h2>
+          <div id="ach-list" class="upgrades-list"></div>
+          <div class="cta-stack">
+            <button id="ach-btn-close" class="btn-ghost btn-tactile" type="button">Đóng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFETTI CELEBRATION OVERLAY & TOAST & MOCK ADMOB -->
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+      <div id="toast-banner" class="hidden" role="status" aria-live="polite"></div>
+
+      <div id="ad-modal" class="modal-screen ad-overlay hidden" aria-hidden="true">
+        <div class="panel ad-panel">
+          <div id="ad-modal-badge" class="brand-badge mono">MOCK REWARDED AD</div>
+          <h3 id="ad-modal-title">Quảng cáo giả lập</h3>
+          <p id="ad-modal-desc" class="sub-hint">Đếm ngược 2s giả lập AdMob.</p>
+          <div class="ad-progress-track"><div id="ad-modal-bar" class="ad-progress-fill"></div></div>
+          <div id="ad-modal-countdown" class="mono ad-countdown">2.0s</div>
+          <button id="ad-modal-close" class="btn-primary btn-tactile btn-tactile--cefr" type="button" disabled>Đang tải...</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1686 @@
+{
+  "version": "8.0.0",
+  "description": "120 câu trắc nghiệm Ngữ pháp Tiếng Anh chuẩn Cambridge CEFR (A1-C2, 20 câu/cấp, đối tượng 13+)",
+  "questions": [
+    {
+      "id": "g_a1_01",
+      "level": "A1",
+      "topic": "Present Simple",
+      "question": "My sister ___ to university by bus every morning.",
+      "options": [
+        "goes",
+        "go",
+        "going",
+        "is go"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Chủ ngữ ngôi thứ ba số ít 'My sister' ở thì Hiện tại đơn cần động từ thêm '-es' (goes)."
+    },
+    {
+      "id": "g_a1_02",
+      "level": "A1",
+      "topic": "Verb 'to be'",
+      "question": "They ___ very excited about the school trip tomorrow.",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Chủ ngữ số nhiều 'They' đi với động từ to be 'are' ở thì hiện tại."
+    },
+    {
+      "id": "g_a1_03",
+      "level": "A1",
+      "topic": "Present Continuous",
+      "question": "Be quiet! The students ___ an English test right now.",
+      "options": [
+        "take",
+        "takes",
+        "are taking",
+        "taking"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Dấu hiệu 'right now' dùng thì Hiện tại tiếp diễn (am/is/are + V-ing)."
+    },
+    {
+      "id": "g_a1_04",
+      "level": "A1",
+      "topic": "Articles (a/an/the)",
+      "question": "I bought ___ umbrella because the sky looks very dark.",
+      "options": [
+        "a",
+        "the",
+        "some",
+        "an"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Dùng 'an' trước danh từ số ít đếm được bắt đầu bằng âm nguyên âm ('umbrella' /ʌ/)."
+    },
+    {
+      "id": "g_a1_05",
+      "level": "A1",
+      "topic": "There is / There are",
+      "question": "___ three laptops and a printer on the office desk.",
+      "options": [
+        "There are",
+        "There is",
+        "It is",
+        "They have"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Danh từ đầu tiên đứng sau chỗ trống là số nhiều 'three laptops' nên dùng 'There are'."
+    },
+    {
+      "id": "g_a1_06",
+      "level": "A1",
+      "topic": "Prepositions of Time",
+      "question": "Our English club meets ___ Friday afternoons.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "to"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Dùng giới từ 'on' trước các ngày trong tuần hoặc buổi của một ngày cụ thể (on Friday afternoons)."
+    },
+    {
+      "id": "g_a1_07",
+      "level": "A1",
+      "topic": "Modal Verb 'can'",
+      "question": "She ___ speak three languages fluently.",
+      "options": [
+        "cans",
+        "is can",
+        "can",
+        "can to"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Động từ khuyết thiếu 'can' không chia theo ngôi và đi trực tiếp với động từ nguyên mẫu không 'to'."
+    },
+    {
+      "id": "g_a1_08",
+      "level": "A1",
+      "topic": "Present Simple Questions",
+      "question": "___ your brother work in Ho Chi Minh City?",
+      "options": [
+        "Do",
+        "Is",
+        "Are",
+        "Does"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Câu hỏi thì Hiện tại đơn với động từ thường 'work' và chủ ngữ số ít 'your brother' dùng trợ động từ 'Does'."
+    },
+    {
+      "id": "g_a1_09",
+      "level": "A1",
+      "topic": "Possessive Adjectives",
+      "question": "Nam and Linh are reviewing ___ notes before class.",
+      "options": [
+        "their",
+        "they",
+        "them",
+        "theirs"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Trước danh từ 'notes' cần tính từ sở hữu 'their' (của họ)."
+    },
+    {
+      "id": "g_a1_10",
+      "level": "A1",
+      "topic": "Some / Any",
+      "question": "Do we have ___ milk left in the fridge?",
+      "options": [
+        "some",
+        "any",
+        "a",
+        "many"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Trong câu hỏi thông thường với danh từ không đếm được 'milk', ta dùng 'any'."
+    },
+    {
+      "id": "g_a1_11",
+      "level": "A1",
+      "topic": "Past Simple of 'be'",
+      "question": "Yesterday ___ a very busy day for our whole team.",
+      "options": [
+        "is",
+        "are",
+        "was",
+        "were"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Dấu hiệu quá khứ 'Yesterday' với chủ ngữ số ít nên dùng 'was'."
+    },
+    {
+      "id": "g_a1_12",
+      "level": "A1",
+      "topic": "How much / How many",
+      "question": "___ sugar do you usually put in your morning coffee?",
+      "options": [
+        "How many",
+        "How long",
+        "How often",
+        "How much"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "'Sugar' là danh từ không đếm được nên dùng 'How much' để hỏi lượng."
+    },
+    {
+      "id": "g_a1_13",
+      "level": "A1",
+      "topic": "Like + V-ing",
+      "question": "Minh enjoys ___ mobile games in his free time.",
+      "options": [
+        "playing",
+        "play",
+        "plays",
+        "to playing"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Động từ 'enjoy' luôn đi với danh động từ V-ing (enjoys playing)."
+    },
+    {
+      "id": "g_a1_14",
+      "level": "A1",
+      "topic": "Prepositions of Place",
+      "question": "The nearest pharmacy is right ___ the bank and the café.",
+      "options": [
+        "under",
+        "between",
+        "into",
+        "along"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Dùng 'between A and B' để chỉ vị trí nằm ở giữa hai địa điểm."
+    },
+    {
+      "id": "g_a1_15",
+      "level": "A1",
+      "topic": "Present Simple Negative",
+      "question": "I ___ like waking up early on rainy Sundays.",
+      "options": [
+        "am not",
+        "doesn't",
+        "don't",
+        "no"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Phủ định thì Hiện tại đơn với chủ ngữ 'I' và động từ thường 'like' dùng 'don't'."
+    },
+    {
+      "id": "g_a1_16",
+      "level": "A1",
+      "topic": "Object Pronouns",
+      "question": "This textbook is useful. You should read ___ carefully.",
+      "options": [
+        "its",
+        "they",
+        "him",
+        "it"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cần đại từ tân ngữ số ít chỉ vật 'it' thay thế cho 'this textbook' sau động từ 'read'."
+    },
+    {
+      "id": "g_a1_17",
+      "level": "A1",
+      "topic": "Prepositions of Time (at)",
+      "question": "The last train to the airport leaves ___ 10:30 p.m.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "by"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Dùng giới từ 'at' trước giờ giấc cụ thể (at 10:30 p.m.)."
+    },
+    {
+      "id": "g_a1_18",
+      "level": "A1",
+      "topic": "Have / Has",
+      "question": "My laptop ___ a bright screen and a fast battery charger.",
+      "options": [
+        "have",
+        "has",
+        "having",
+        "is have"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Chủ ngữ ngôi thứ ba số ít 'My laptop' dùng 'has' ở thì Hiện tại đơn."
+    },
+    {
+      "id": "g_a1_19",
+      "level": "A1",
+      "topic": "Demonstratives",
+      "question": "Look at ___ mountains far away in the distance!",
+      "options": [
+        "this",
+        "that",
+        "those",
+        "these"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Danh từ số nhiều 'mountains' ở vị trí xa ('far away') dùng 'those'."
+    },
+    {
+      "id": "g_a1_20",
+      "level": "A1",
+      "topic": "Frequency Adverbs",
+      "question": "Lan ___ late for her online English lessons.",
+      "options": [
+        "never is",
+        "doesn't never",
+        "never be",
+        "is never"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Trạng từ tần suất 'never' đứng ngay sau động từ to be (is never)."
+    },
+    {
+      "id": "g_a2_01",
+      "level": "A2",
+      "topic": "Past Simple",
+      "question": "We ___ a fantastic documentary about space last night.",
+      "options": [
+        "watched",
+        "watch",
+        "watching",
+        "have watched"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Thời điểm quá khứ xác định 'last night' dùng thì Quá khứ đơn (watched)."
+    },
+    {
+      "id": "g_a2_02",
+      "level": "A2",
+      "topic": "Past Continuous",
+      "question": "At 8 p.m. yesterday, I ___ dinner when the power went out.",
+      "options": [
+        "cooked",
+        "was cooking",
+        "cook",
+        "am cooking"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Hành động đang diễn ra tại một thời điểm trong quá khứ thì có hành động khác xen vào dùng Quá khứ tiếp diễn (was cooking)."
+    },
+    {
+      "id": "g_a2_03",
+      "level": "A2",
+      "topic": "Comparatives",
+      "question": "Taking the metro is much ___ than driving during rush hour.",
+      "options": [
+        "fast",
+        "fastest",
+        "faster",
+        "more fast"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "So sánh hơn với tính từ ngắn 'fast' và từ 'than' dùng 'faster'."
+    },
+    {
+      "id": "g_a2_04",
+      "level": "A2",
+      "topic": "Superlatives",
+      "question": "This is the ___ book I have read this year.",
+      "options": [
+        "interesting",
+        "more interesting",
+        "interestinger",
+        "most interesting"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "So sánh nhất với tính từ dài 'interesting' sau 'the' dùng 'most interesting'."
+    },
+    {
+      "id": "g_a2_05",
+      "level": "A2",
+      "topic": "Present Perfect",
+      "question": "Have you ___ visited Da Nang with your family?",
+      "options": [
+        "ever",
+        "yet",
+        "ago",
+        "yesterday"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Dùng 'ever' trong câu hỏi thì Hiện tại hoàn thành để hỏi về trải nghiệm từ trước đến nay."
+    },
+    {
+      "id": "g_a2_06",
+      "level": "A2",
+      "topic": "Be going to (Plans)",
+      "question": "I've already bought the ticket. I ___ fly to Hanoi next Monday.",
+      "options": [
+        "will be",
+        "am going to",
+        "went to",
+        "fly to"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Kế hoạch đã có sự chuẩn bị trước ('already bought the ticket') dùng 'be going to + V0'."
+    },
+    {
+      "id": "g_a2_07",
+      "level": "A2",
+      "topic": "Modal 'should'",
+      "question": "You look tired. You ___ get some rest before the exam.",
+      "options": [
+        "should to",
+        "mustn't",
+        "should",
+        "have"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Dùng 'should + V0' để đưa ra lời khuyên nhẹ nhàng và hợp lý."
+    },
+    {
+      "id": "g_a2_08",
+      "level": "A2",
+      "topic": "First Conditional",
+      "question": "If it ___ tomorrow, we will hold the workshop indoors.",
+      "options": [
+        "rain",
+        "will rain",
+        "rained",
+        "rains"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Câu điều kiện loại 1: mệnh đề 'If' chia Hiện tại đơn (rains), mệnh đề chính dùng 'will + V0'."
+    },
+    {
+      "id": "g_a2_09",
+      "level": "A2",
+      "topic": "Too / Enough",
+      "question": "This suitcase is not big ___ to fit all my winter coats.",
+      "options": [
+        "enough",
+        "too",
+        "very",
+        "so"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc 'adj + enough + to V' (đủ ... để làm gì); 'enough' đứng sau tính từ 'big'."
+    },
+    {
+      "id": "g_a2_10",
+      "level": "A2",
+      "topic": "Quantifiers (a few / a little)",
+      "question": "I only have ___ minutes left before my next meeting starts.",
+      "options": [
+        "a little",
+        "a few",
+        "much",
+        "less"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Minutes' là danh từ đếm được số nhiều nên dùng 'a few' (một vài)."
+    },
+    {
+      "id": "g_a2_11",
+      "level": "A2",
+      "topic": "Infinitive after Verbs",
+      "question": "She decided ___ a new graphic design course online.",
+      "options": [
+        "join",
+        "joining",
+        "to join",
+        "joined"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Động từ 'decide' luôn đi với 'to + V0' (decided to join)."
+    },
+    {
+      "id": "g_a2_12",
+      "level": "A2",
+      "topic": "Relative Pronoun 'who'",
+      "question": "The engineer ___ fixed our server works on the fourth floor.",
+      "options": [
+        "which",
+        "where",
+        "whose",
+        "who"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Dùng đại từ quan hệ 'who' làm chủ ngữ thay cho danh từ chỉ người 'The engineer'."
+    },
+    {
+      "id": "g_a2_13",
+      "level": "A2",
+      "topic": "Adverbs of Manner",
+      "question": "Please read the safety instructions ___ before starting the machine.",
+      "options": [
+        "carefully",
+        "careful",
+        "care",
+        "caring"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cần trạng từ chỉ cách thức 'carefully' để bổ nghĩa cho động từ thường 'read'."
+    },
+    {
+      "id": "g_a2_14",
+      "level": "A2",
+      "topic": "Mustn't vs Don't have to",
+      "question": "Admission is free today, so you ___ buy a ticket.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "can't",
+        "shouldn't"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Don't have to' mang nghĩa không cần thiết phải làm gì (khác với 'mustn't' là cấm)."
+    },
+    {
+      "id": "g_a2_15",
+      "level": "A2",
+      "topic": "Past Simple Questions",
+      "question": "Where ___ you buy that waterproof backpack?",
+      "options": [
+        "do",
+        "were",
+        "did",
+        "have"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Câu hỏi quá khứ đơn với động từ thường 'buy' dùng trợ động từ 'did' + động từ nguyên mẫu."
+    },
+    {
+      "id": "g_a2_16",
+      "level": "A2",
+      "topic": "Present Perfect (for/since)",
+      "question": "Hoang has lived in this apartment ___ 2021.",
+      "options": [
+        "for",
+        "during",
+        "from",
+        "since"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Dùng 'since' trước mốc thời gian cụ thể ('2021') trong thì Hiện tại hoàn thành."
+    },
+    {
+      "id": "g_a2_17",
+      "level": "A2",
+      "topic": "Used to",
+      "question": "When I was younger, I ___ ride my bike to school every day.",
+      "options": [
+        "used to",
+        "use to",
+        "am used to",
+        "using to"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc 'used to + V0' diễn tả thói quen trong quá khứ nay không còn nữa."
+    },
+    {
+      "id": "g_a2_18",
+      "level": "A2",
+      "topic": "Relative Pronoun 'which'",
+      "question": "This is the app ___ helps me memorize 20 words a day.",
+      "options": [
+        "who",
+        "which",
+        "whom",
+        "where"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Dùng 'which' làm đại từ quan hệ thay thế cho danh từ chỉ vật 'the app'."
+    },
+    {
+      "id": "g_a2_19",
+      "level": "A2",
+      "topic": "Possessive Pronouns",
+      "question": "Is this charging cable yours, or is it ___?",
+      "options": [
+        "my",
+        "me",
+        "mine",
+        "I"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Đứng độc lập không có danh từ theo sau nên dùng đại từ sở hữu 'mine' (= my cable)."
+    },
+    {
+      "id": "g_a2_20",
+      "level": "A2",
+      "topic": "Too + Adjective",
+      "question": "The coffee is ___ hot to drink right now; wait a minute.",
+      "options": [
+        "enough",
+        "many",
+        "much",
+        "too"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc 'too + adj + to V' diễn tả mức độ quá mức khiến không thể làm được việc gì."
+    },
+    {
+      "id": "g_b1_01",
+      "level": "B1",
+      "topic": "Present Perfect vs Past Simple",
+      "question": "Our company ___ three new branches since it launched in 2020.",
+      "options": [
+        "has opened",
+        "opened",
+        "opens",
+        "was opening"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Mệnh đề 'since + quá khứ đơn' kéo dài đến hiện tại nên mệnh đề chính dùng Hiện tại hoàn thành (has opened)."
+    },
+    {
+      "id": "g_b1_02",
+      "level": "B1",
+      "topic": "Past Perfect",
+      "question": "By the time we arrived at the gate, the plane ___ already taken off.",
+      "options": [
+        "has",
+        "had",
+        "was",
+        "did"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Hành động xảy ra hoàn tất trước một hành động khác trong quá khứ ('arrived') dùng Quá khứ hoàn thành (had + V3)."
+    },
+    {
+      "id": "g_b1_03",
+      "level": "B1",
+      "topic": "Passive Voice (Past)",
+      "question": "The final report ___ by the marketing team yesterday afternoon.",
+      "options": [
+        "submitted",
+        "has submitted",
+        "was submitted",
+        "is submitting"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Chủ ngữ 'The final report' chịu tác động ở thời điểm quá khứ 'yesterday' nên dùng bị động Quá khứ đơn (was submitted)."
+    },
+    {
+      "id": "g_b1_04",
+      "level": "B1",
+      "topic": "Second Conditional",
+      "question": "If I ___ more free time, I would learn to build 3D games.",
+      "options": [
+        "have",
+        "will have",
+        "would have",
+        "had"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Câu điều kiện loại 2 (giả định trái thực tế hiện tại): If + S + V2/ed (had), S + would + V0."
+    },
+    {
+      "id": "g_b1_05",
+      "level": "B1",
+      "topic": "Reported Speech",
+      "question": "She told me that she ___ finish the design by Friday.",
+      "options": [
+        "would",
+        "will",
+        "can",
+        "may"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Trong câu tường thuật có động từ dẫn quá khứ ('told'), 'will' lùi thì thành 'would'."
+    },
+    {
+      "id": "g_b1_06",
+      "level": "B1",
+      "topic": "Although vs Despite",
+      "question": "___ the heavy rain, hundreds of fans attended the outdoor match.",
+      "options": [
+        "Although",
+        "Despite",
+        "Even though",
+        "However"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Theo sau chỗ trống là cụm danh từ 'the heavy rain' nên dùng 'Despite' (không dùng Although/Even though)."
+    },
+    {
+      "id": "g_b1_07",
+      "level": "B1",
+      "topic": "Modal Deduction",
+      "question": "The lights are off and the door is locked. They ___ be at home.",
+      "options": [
+        "must",
+        "might",
+        "can't",
+        "should"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Suy đoán chắc chắn điều gì không thể đúng ở hiện tại dựa trên bằng chứng dùng 'can't + V0'."
+    },
+    {
+      "id": "g_b1_08",
+      "level": "B1",
+      "topic": "Relative Pronoun 'whose'",
+      "question": "We met a developer ___ indie game won first prize last month.",
+      "options": [
+        "who",
+        "which",
+        "that",
+        "whose"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Dùng 'whose' để chỉ quan hệ sở hữu giữa 'a developer' và danh từ theo sau 'indie game'."
+    },
+    {
+      "id": "g_b1_09",
+      "level": "B1",
+      "topic": "Be used to + V-ing",
+      "question": "After a year in Tokyo, Tuan is finally used to ___ on crowded trains.",
+      "options": [
+        "commuting",
+        "commute",
+        "commuted",
+        "be commuted"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc 'be used to + V-ing' diễn tả đã quen với việc gì đó."
+    },
+    {
+      "id": "g_b1_10",
+      "level": "B1",
+      "topic": "Gerund vs Infinitive (stop)",
+      "question": "He stopped ___ coffee after 4 p.m. so he could sleep better.",
+      "options": [
+        "drink",
+        "drinking",
+        "to drink",
+        "drank"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Stop + V-ing' mang nghĩa bỏ hẳn/ngừng làm một việc đang làm (khác với 'stop to V' là dừng lại để làm gì)."
+    },
+    {
+      "id": "g_b1_11",
+      "level": "B1",
+      "topic": "So... that / Such... that",
+      "question": "It was ___ a complex puzzle that nobody solved it in five minutes.",
+      "options": [
+        "so",
+        "too",
+        "such",
+        "very"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Cấu trúc 'such + a/an + adj + N + that' (trong khi 'so' chỉ đi trực tiếp với tính từ/trạng từ)."
+    },
+    {
+      "id": "g_b1_12",
+      "level": "B1",
+      "topic": "Tag Questions",
+      "question": "You have already backed up your save file, ___?",
+      "options": [
+        "don't you",
+        "didn't you",
+        "aren't you",
+        "haven't you"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Mệnh đề chính dùng trợ động từ 'have' khẳng định nên câu hỏi đuôi dùng phủ định 'haven't you'."
+    },
+    {
+      "id": "g_b1_13",
+      "level": "B1",
+      "topic": "Present Perfect Continuous",
+      "question": "How long ___ you been practicing for the IELTS exam?",
+      "options": [
+        "have",
+        "are",
+        "do",
+        "did"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Hỏi khoảng thời gian hành động bắt đầu trong quá khứ và còn tiếp diễn dùng 'have + S + been + V-ing'."
+    },
+    {
+      "id": "g_b1_14",
+      "level": "B1",
+      "topic": "Wish + Past Simple",
+      "question": "I wish I ___ closer to the campus so I wouldn't waste time in traffic.",
+      "options": [
+        "live",
+        "lived",
+        "will live",
+        "have lived"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Ước muốn trái với thực tế ở hiện tại dùng 'wish + S + Quá khứ đơn (lived)'."
+    },
+    {
+      "id": "g_b1_15",
+      "level": "B1",
+      "topic": "Make + Object + V0",
+      "question": "The steep hill made the old engine ___ much harder than usual.",
+      "options": [
+        "to work",
+        "working",
+        "work",
+        "worked"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Cấu trúc 'make + O + V0' (khiến ai/cái gì làm gì) dùng động từ nguyên mẫu không 'to'."
+    },
+    {
+      "id": "g_b1_16",
+      "level": "B1",
+      "topic": "Unless",
+      "question": "You won't pass the driving exam ___ you review the grammar rules.",
+      "options": [
+        "if",
+        "without",
+        "whether",
+        "unless"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "'Unless' mang nghĩa 'trừ phi / nếu không', nối hai mệnh đề hoàn chỉnh mà không cần phủ định thêm."
+    },
+    {
+      "id": "g_b1_17",
+      "level": "B1",
+      "topic": "Passive Voice (Modal)",
+      "question": "All safety helmets must ___ before entering the track.",
+      "options": [
+        "be checked",
+        "check",
+        "checked",
+        "being checked"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Thể bị động với động từ khuyết thiếu có dạng 'modal + be + V3/ed' (must be checked)."
+    },
+    {
+      "id": "g_b1_18",
+      "level": "B1",
+      "topic": "Either... or",
+      "question": "We can ___ review flashcards now or jump straight into the arcade.",
+      "options": [
+        "both",
+        "either",
+        "neither",
+        "not only"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Cặp liên từ tương quan 'either ... or ...' diễn tả lựa chọn một trong hai phương án."
+    },
+    {
+      "id": "g_b1_19",
+      "level": "B1",
+      "topic": "Relative Adverb 'where'",
+      "question": "That is the studio ___ they recorded the game soundtrack.",
+      "options": [
+        "which",
+        "when",
+        "where",
+        "who"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Dùng trạng từ quan hệ 'where' (= in which) để thay cho trạng ngữ chỉ nơi chốn 'in that studio'."
+    },
+    {
+      "id": "g_b1_20",
+      "level": "B1",
+      "topic": "Future Continuous",
+      "question": "This time tomorrow, we ___ across the desert highway.",
+      "options": [
+        "will drive",
+        "drive",
+        "have driven",
+        "will be driving"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Dấu hiệu 'This time tomorrow' chỉ hành động đang diễn ra tại thời điểm cụ thể ở tương lai nên dùng 'will be + V-ing'."
+    },
+    {
+      "id": "g_b2_01",
+      "level": "B2",
+      "topic": "Third Conditional",
+      "question": "If the driver had braked earlier, the jeep ___ flipped over.",
+      "options": [
+        "wouldn't have",
+        "wouldn't",
+        "won't have",
+        "hadn't"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Câu điều kiện loại 3 (giả định trái quá khứ): If + S + had + V3, S + would(n't) have + V3."
+    },
+    {
+      "id": "g_b2_02",
+      "level": "B2",
+      "topic": "Past Modals (Regret)",
+      "question": "We ran out of fuel on the hill. I ___ upgraded the fuel tank first.",
+      "options": [
+        "must have",
+        "should have",
+        "can't have",
+        "might not"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Should have + V3' diễn tả sự hối tiếc về việc đáng lẽ nên làm trong quá khứ nhưng đã không làm."
+    },
+    {
+      "id": "g_b2_03",
+      "level": "B2",
+      "topic": "Causative (Have sth done)",
+      "question": "She is going to have her motorcycle tires ___ before the mountain trip.",
+      "options": [
+        "replace",
+        "replacing",
+        "replaced",
+        "to replace"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Cấu trúc thể sai khiến bị động 'have + vật + V3/ed' (nhờ/thuê ai làm gì cho vật của mình)."
+    },
+    {
+      "id": "g_b2_04",
+      "level": "B2",
+      "topic": "Future Perfect",
+      "question": "By next December, our team ___ over two thousand vocabulary entries.",
+      "options": [
+        "will compile",
+        "has compiled",
+        "is compiling",
+        "will have compiled"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cụm 'By + mốc tương lai' diễn tả hành động hoàn tất trước thời điểm đó nên dùng Tương lai hoàn thành (will have + V3)."
+    },
+    {
+      "id": "g_b2_05",
+      "level": "B2",
+      "topic": "Non-defining Relative Clause",
+      "question": "The new update, ___ improves mobile physics, will go live tonight.",
+      "options": [
+        "which",
+        "that",
+        "what",
+        "who"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Trong mệnh đề quan hệ không xác định (có dấu phẩy), bắt buộc dùng 'which' cho vật, không dùng 'that'."
+    },
+    {
+      "id": "g_b2_06",
+      "level": "B2",
+      "topic": "Participle Clauses (-ed)",
+      "question": "___ with thicker tread, the upgraded tires grip wet mud easily.",
+      "options": [
+        "Designing",
+        "Designed",
+        "To design",
+        "Having design"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Rút gọn mệnh đề mang nghĩa bị động ('The upgraded tires are designed...') dùng quá khứ phân từ 'Designed'."
+    },
+    {
+      "id": "g_b2_07",
+      "level": "B2",
+      "topic": "Reporting Verbs",
+      "question": "The QA lead insisted ___ testing every edge case before release.",
+      "options": [
+        "to",
+        "for",
+        "on",
+        "with"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Động từ tường thuật 'insist' đi với giới từ 'on + V-ing' (khăng khăng đòi làm gì)."
+    },
+    {
+      "id": "g_b2_08",
+      "level": "B2",
+      "topic": "It's high time",
+      "question": "It's high time we ___ the difficulty curve for the desert stage.",
+      "options": [
+        "adjust",
+        "will adjust",
+        "have adjusted",
+        "adjusted"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc 'It's (high) time + S + V2/ed' diễn tả đã đến lúc cần làm việc gì đó ngay."
+    },
+    {
+      "id": "g_b2_09",
+      "level": "B2",
+      "topic": "Mixed Conditionals",
+      "question": "If he had studied consistently last semester, he ___ much more confident today.",
+      "options": [
+        "would be",
+        "would have been",
+        "will be",
+        "was"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Điều kiện hỗn hợp (nguyên nhân quá khứ → kết quả ở hiện tại 'today'): If + had V3, S + would + V0."
+    },
+    {
+      "id": "g_b2_10",
+      "level": "B2",
+      "topic": "Passive Reporting Verbs",
+      "question": "The ancient bridge is believed ___ built in the seventeenth century.",
+      "options": [
+        "to be",
+        "to have been",
+        "being",
+        "having been"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Bị động tường thuật chỉ hành động đã xảy ra trước thời điểm hiện tại dùng 'to have been + V3'."
+    },
+    {
+      "id": "g_b2_11",
+      "level": "B2",
+      "topic": "Look forward to + V-ing",
+      "question": "Players are looking forward to ___ the new lunar map this weekend.",
+      "options": [
+        "unlock",
+        "unlocked",
+        "unlocking",
+        "be unlock"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Trong cụm 'look forward to', 'to' là giới từ nên động từ theo sau phải ở dạng V-ing."
+    },
+    {
+      "id": "g_b2_12",
+      "level": "B2",
+      "topic": "Double Comparatives",
+      "question": "The steeper the hill becomes, ___ careful you must be with the gas pedal.",
+      "options": [
+        "more",
+        "most",
+        "the most",
+        "the more"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc so sánh kép 'The + so sánh hơn ..., the + so sánh hơn ...' (càng ... càng ...)."
+    },
+    {
+      "id": "g_b2_13",
+      "level": "B2",
+      "topic": "In case",
+      "question": "Save your progress code locally ___ your browser clears its cache.",
+      "options": [
+        "in case",
+        "unless",
+        "despite",
+        "so that"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "'In case + mệnh đề' mang nghĩa 'phòng khi' một tình huống có thể xảy ra."
+    },
+    {
+      "id": "g_b2_14",
+      "level": "B2",
+      "topic": "Would rather + S + Past",
+      "question": "I'd rather you ___ the audio volume slightly before starting the quiz.",
+      "options": [
+        "lower",
+        "lowered",
+        "will lower",
+        "lowering"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Cấu trúc 'would rather + S2 + V2/ed' dùng khi muốn người khác làm gì ở hiện tại hoặc tương lai."
+    },
+    {
+      "id": "g_b2_15",
+      "level": "B2",
+      "topic": "Past Modals (Deduction)",
+      "question": "Her test score jumped to 98%. She ___ practiced every single evening.",
+      "options": [
+        "shouldn't have",
+        "needn't have",
+        "must have",
+        "could not"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "'Must have + V3' diễn tả suy luận logic gần như chắc chắn về một việc đã xảy ra trong quá khứ."
+    },
+    {
+      "id": "g_b2_16",
+      "level": "B2",
+      "topic": "Subjunctive (recommend)",
+      "question": "The mentor recommended that every candidate ___ at least ten mock tests.",
+      "options": [
+        "takes",
+        "took",
+        "taking",
+        "take"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Thức giả định sau 'recommend that + S' dùng động từ nguyên mẫu không 'to' (take) cho mọi ngôi."
+    },
+    {
+      "id": "g_b2_17",
+      "level": "B2",
+      "topic": "Wish + Past Perfect",
+      "question": "I wish I ___ my phone before heading out on the long bus ride.",
+      "options": [
+        "had charged",
+        "charged",
+        "would charge",
+        "have charged"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Ước muốn hối tiếc về một sự việc đã xảy ra trong quá khứ dùng 'wish + Quá khứ hoàn thành (had charged)'."
+    },
+    {
+      "id": "g_b2_18",
+      "level": "B2",
+      "topic": "Preposition + Relative Pronoun",
+      "question": "The framework on ___ this web game is built requires zero external plugins.",
+      "options": [
+        "that",
+        "which",
+        "what",
+        "who"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Ngay sau giới từ ('on') chỉ vật, bắt buộc dùng 'which' (không dùng 'that')."
+    },
+    {
+      "id": "g_b2_19",
+      "level": "B2",
+      "topic": "Provided that",
+      "question": "You can unlock the Arctic track ___ you hold a Class C license.",
+      "options": [
+        "even if",
+        "although",
+        "provided that",
+        "whereas"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "'Provided that' (= on condition that) mang nghĩa 'miễn là / với điều kiện là'."
+    },
+    {
+      "id": "g_b2_20",
+      "level": "B2",
+      "topic": "Be bound to",
+      "question": "With such slippery black ice on a steep slope, basic tires are bound ___.",
+      "options": [
+        "slipping",
+        "slip",
+        "slipped",
+        "to slip"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc 'be bound to + V0' mang nghĩa chắc chắn sẽ xảy ra điều gì."
+    },
+    {
+      "id": "g_c1_01",
+      "level": "C1",
+      "topic": "Negative Inversion (Not only)",
+      "question": "Not only ___ the terrain rougher, but the fuel stations are also farther apart.",
+      "options": [
+        "is",
+        "it is",
+        "does",
+        "has"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Khi 'Not only' đứng đầu câu, mệnh đề theo sau phải đảo ngữ đưa động từ to be 'is' lên trước chủ ngữ 'the terrain'."
+    },
+    {
+      "id": "g_c1_02",
+      "level": "C1",
+      "topic": "Inverted Conditional (Had)",
+      "question": "___ the suspension been tuned properly, the rover would have survived the landing.",
+      "options": [
+        "If",
+        "Had",
+        "Were",
+        "Should"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Đảo ngữ điều kiện loại 3 bỏ 'If': 'Had + S + V3' tương đương 'If the suspension had been tuned...'."
+    },
+    {
+      "id": "g_c1_03",
+      "level": "C1",
+      "topic": "Perfect Participle Clause",
+      "question": "___ all 15 questions without a mistake, Linh earned the highest license rank.",
+      "options": [
+        "Completing",
+        "Completed",
+        "Having completed",
+        "To complete"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "'Having + V3' nhấn mạnh hành động đã hoàn tất trọn vẹn trước hành động ở mệnh đề chính."
+    },
+    {
+      "id": "g_c1_04",
+      "level": "C1",
+      "topic": "Needn't have vs Didn't need to",
+      "question": "You ___ bought extra hints; the puzzle automatically reveals one for free.",
+      "options": [
+        "didn't need",
+        "mustn't have",
+        "hadn't to",
+        "needn't have"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "'Needn't have + V3' diễn tả một việc đã làm trong quá khứ nhưng thực ra là không cần thiết."
+    },
+    {
+      "id": "g_c1_05",
+      "level": "C1",
+      "topic": "Negative Inversion (Little)",
+      "question": "Little ___ realize how quickly the lunar gravity would flip the vehicle.",
+      "options": [
+        "did the player",
+        "the player did",
+        "the player",
+        "was the player"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Trạng từ phủ định 'Little' đứng đầu câu bắt buộc đảo ngữ với trợ động từ 'did + S + V0'."
+    },
+    {
+      "id": "g_c1_06",
+      "level": "C1",
+      "topic": "Cleft Sentences (What)",
+      "question": "___ keeps players returning every day is the tight loop between study and play.",
+      "options": [
+        "That",
+        "What",
+        "Which",
+        "It"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Câu chẻ nhấn mạnh với 'What' (= The thing that) làm chủ ngữ cho cả mệnh đề chính."
+    },
+    {
+      "id": "g_c1_07",
+      "level": "C1",
+      "topic": "Inverted Conditional (Should)",
+      "question": "___ you encounter any audio lag, switch to Silent Mode in the top bar.",
+      "options": [
+        "Had",
+        "Were",
+        "Should",
+        "Would"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Đảo ngữ điều kiện loại 1 trang trọng: 'Should + S + V0' tương đương 'If you should encounter...'."
+    },
+    {
+      "id": "g_c1_08",
+      "level": "C1",
+      "topic": "Only by + Inversion",
+      "question": "Only by upgrading both engine and grip ___ conquer the desert dunes.",
+      "options": [
+        "you can",
+        "you will",
+        "do you can",
+        "can you"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cụm 'Only by + V-ing' đứng đầu câu đòi hỏi đảo ngữ ở mệnh đề chính ('can you conquer')."
+    },
+    {
+      "id": "g_c1_09",
+      "level": "C1",
+      "topic": "As though + Past",
+      "question": "He speaks about engine physics as though he ___ a veteran racing mechanic.",
+      "options": [
+        "were",
+        "is",
+        "will be",
+        "has been"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Sau 'as though / as if' với giả định không có thật ở hiện tại, dùng quá khứ giả định 'were'."
+    },
+    {
+      "id": "g_c1_10",
+      "level": "C1",
+      "topic": "Contrast (Much as)",
+      "question": "___ I appreciate fast action, clear readability on small screens must come first.",
+      "options": [
+        "Despite",
+        "Much as",
+        "However",
+        "In spite"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Much as + S + V' (= Although ... very much) đứng đầu câu để diễn tả sự nhượng bộ trang trọng."
+    },
+    {
+      "id": "g_c1_11",
+      "level": "C1",
+      "topic": "Negative Inversion (Seldom)",
+      "question": "Seldom ___ such a responsive web prototype run smoothly at 60 FPS on budget phones.",
+      "options": [
+        "we see",
+        "we have seen",
+        "do we see",
+        "did we saw"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Trạng từ mang nghĩa phủ định 'Seldom' đứng đầu câu yêu cầu đảo ngữ 'do + S + V0'."
+    },
+    {
+      "id": "g_c1_12",
+      "level": "C1",
+      "topic": "Formal Subjunctive",
+      "question": "It is imperative that every test item ___ verified before deployment.",
+      "options": [
+        "is",
+        "was",
+        "being",
+        "be"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc giả định 'It is imperative that + S + (should) + V0' dùng nguyên mẫu 'be' cho thể bị động."
+    },
+    {
+      "id": "g_c1_13",
+      "level": "C1",
+      "topic": "Inverted Conditional (Were to)",
+      "question": "___ the studio to expand to ten maps, asset loading would need lazy caching.",
+      "options": [
+        "Were",
+        "If",
+        "Had",
+        "Should"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Đảo ngữ điều kiện loại 2 chỉ giả thuyết tương lai: 'Were + S + to V0'."
+    },
+    {
+      "id": "g_c1_14",
+      "level": "C1",
+      "topic": "Need + V-ing (Passive Meaning)",
+      "question": "The grammar bank needs ___ so that no duplicate questions appear in exams.",
+      "options": [
+        "validate",
+        "validating",
+        "validated",
+        "to validate"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Với chủ ngữ chỉ vật, 'need + V-ing' mang nghĩa bị động tương đương 'need to be + V3'."
+    },
+    {
+      "id": "g_c1_15",
+      "level": "C1",
+      "topic": "Albeit",
+      "question": "The first prototype was engaging, ___ slightly too forgiving on steep climbs.",
+      "options": [
+        "although",
+        "whereas",
+        "albeit",
+        "nevertheless"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "'Albeit' (= although it was) nối trực tiếp với cụm tính từ/trạng từ mà không cần thêm chủ ngữ và động từ."
+    },
+    {
+      "id": "g_c1_16",
+      "level": "C1",
+      "topic": "No matter how",
+      "question": "___ hard you press the accelerator, basic tires will spin out on black ice.",
+      "options": [
+        "No matter what",
+        "Whatever",
+        "Although",
+        "No matter how"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Trước trạng từ/tính từ ('hard'), dùng 'No matter how' (= However) để diễn tả 'dù ... đến đâu đi nữa'."
+    },
+    {
+      "id": "g_c1_17",
+      "level": "C1",
+      "topic": "So + Adj + a/an + Noun",
+      "question": "It was ___ steep a slope that the basic jeep immediately lost momentum.",
+      "options": [
+        "so",
+        "such",
+        "too",
+        "very"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc trang trọng 'so + tính từ + a/an + danh từ số ít + that' (khác với 'such a steep slope')."
+    },
+    {
+      "id": "g_c1_18",
+      "level": "C1",
+      "topic": "Future in the Past",
+      "question": "They ___ launch the beta on Monday, but a critical physics bug delayed it.",
+      "options": [
+        "were to have",
+        "were supposed to",
+        "would have",
+        "are going to"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "'Were supposed to + V0' diễn tả kế hoạch đã định trong quá khứ nhưng cuối cùng không thực hiện được."
+    },
+    {
+      "id": "g_c1_19",
+      "level": "C1",
+      "topic": "Substitution (do so)",
+      "question": "If you haven't backed up your save code yet, I strongly advise you to ___ now.",
+      "options": [
+        "do it so",
+        "make so",
+        "do so",
+        "be so"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "'Do so' là cụm thay thế chuẩn mực cho cả cụm động từ đã nhắc phía trước ('back up your save code')."
+    },
+    {
+      "id": "g_c1_20",
+      "level": "C1",
+      "topic": "On the verge of",
+      "question": "The vehicle was on the verge of ___ backward when the turbo finally kicked in.",
+      "options": [
+        "slide",
+        "to slide",
+        "slid",
+        "sliding"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cụm 'be on the verge of + V-ing' diễn tả sắp sửa xảy ra điều gì ngay tức khắc."
+    },
+    {
+      "id": "g_c2_01",
+      "level": "C2",
+      "topic": "Inverted Conditional (Were it not for)",
+      "question": "___ the suspension upgrade, that rocky ledge would have snapped the axle.",
+      "options": [
+        "Were it not for",
+        "Had it not for",
+        "If it wasn't",
+        "Was it not for"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc đảo ngữ trang trọng 'Were it not for + N' (= If it were not for) mang nghĩa 'nếu không nhờ có'."
+    },
+    {
+      "id": "g_c2_02",
+      "level": "C2",
+      "topic": "Under no circumstances + Inversion",
+      "question": "Under no circumstances ___ an unverified build be pushed to production.",
+      "options": [
+        "it should",
+        "should",
+        "does",
+        "will be"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Cụm phủ định mạnh 'Under no circumstances' đứng đầu câu kéo theo đảo ngữ 'should + S + V0'."
+    },
+    {
+      "id": "g_c2_03",
+      "level": "C2",
+      "topic": "No sooner... than",
+      "question": "No sooner ___ the summit than a second crater appeared directly ahead.",
+      "options": [
+        "the rover cleared",
+        "did the rover cleared",
+        "had the rover cleared",
+        "was the rover clearing"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Cấu trúc 'No sooner + had + S + V3 + than + Quá khứ đơn' diễn tả việc này vừa xong thì việc kia xảy ra ngay."
+    },
+    {
+      "id": "g_c2_04",
+      "level": "C2",
+      "topic": "Concessive Fronting (as/though)",
+      "question": "___ it may seem, reducing engine torque at Level 1 makes the game far more rewarding.",
+      "options": [
+        "As strange",
+        "Although strange",
+        "However strangely",
+        "Strange as"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc nhượng bộ đảo tính từ 'Adj + as/though + S + V' mang sắc thái học thuật C2."
+    },
+    {
+      "id": "g_c2_05",
+      "level": "C2",
+      "topic": "Not until + Inversion",
+      "question": "Not until the tires reached Level 3 ___ able to climb the icy incline steadily.",
+      "options": [
+        "was the truck",
+        "the truck was",
+        "did the truck",
+        "had the truck"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Khi 'Not until + mệnh đề' đứng đầu câu, phần đảo ngữ nằm ở mệnh đề chính phía sau ('was the truck')."
+    },
+    {
+      "id": "g_c2_06",
+      "level": "C2",
+      "topic": "Formal Subjunctive (Lest)",
+      "question": "Keep both thumbs ready on the pedals lest the bike ___ backwards in mid-air.",
+      "options": [
+        "pitches",
+        "pitch",
+        "pitched",
+        "pitching"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Liên từ trang trọng 'lest' (= for fear that) đi kèm thức giả định nguyên mẫu 'V0' (pitch) không chia '-es'."
+    },
+    {
+      "id": "g_c2_07",
+      "level": "C2",
+      "topic": "Such + be + N + that (Inversion)",
+      "question": "Such ___ the traction loss on black ice that even cautious drivers slid downhill.",
+      "options": [
+        "were",
+        "did",
+        "was",
+        "had"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Đảo ngữ nhấn mạnh 'Such + be + cụm danh từ số ít ('the traction loss') + that' dùng 'was'."
+    },
+    {
+      "id": "g_c2_08",
+      "level": "C2",
+      "topic": "But for + Noun Phrase",
+      "question": "___ your timely brake tap at the crest, the driver would have crashed head-first.",
+      "options": [
+        "Except",
+        "Unless",
+        "Without that",
+        "But for"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "'But for + cụm danh từ' (= If it hadn't been for) dùng gọn gàng trong câu điều kiện loại 3."
+    },
+    {
+      "id": "g_c2_09",
+      "level": "C2",
+      "topic": "Nominative Absolute",
+      "question": "All things ___, swapping voice recognition for grammar makes the exam 100% reliable offline.",
+      "options": [
+        "considered",
+        "considering",
+        "to consider",
+        "having consider"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "Cấu trúc tuyệt đối cố định 'All things considered' (= xét trên mọi phương diện) dùng quá khứ phân từ."
+    },
+    {
+      "id": "g_c2_10",
+      "level": "C2",
+      "topic": "Passive Perfect Participle",
+      "question": "___ about the quicksand ahead, the player eased off the throttle just in time.",
+      "options": [
+        "Having warned",
+        "Having been warned",
+        "Being warning",
+        "Warned to"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Người chơi 'được cảnh báo' trước hành động giảm ga nên dùng phân từ hoàn thành bị động 'Having been warned'."
+    },
+    {
+      "id": "g_c2_11",
+      "level": "C2",
+      "topic": "Try as + S + might",
+      "question": "Try ___ they might, no player can finish the canyon course without using the brake.",
+      "options": [
+        "like",
+        "how",
+        "as",
+        "so"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Thành ngữ cấu trúc nhượng bộ 'Try as + S + might/may' mang nghĩa 'dù có cố gắng thế nào đi nữa'."
+    },
+    {
+      "id": "g_c2_12",
+      "level": "C2",
+      "topic": "Sentential Relative 'which'",
+      "question": "The exam now runs completely offline, ___ eliminates every microphone permission issue.",
+      "options": [
+        "that",
+        "what",
+        "who",
+        "which"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Đại từ quan hệ 'which' sau dấu phẩy thay thế cho toàn bộ mệnh đề đứng trước nó."
+    },
+    {
+      "id": "g_c2_13",
+      "level": "C2",
+      "topic": "May well have + V3",
+      "question": "The early build ___ felt effortless because slope gravity was set below 0.5.",
+      "options": [
+        "may well have",
+        "might as well",
+        "must well have",
+        "can well"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "'May well have + V3' diễn tả khả năng rất cao một sự việc trong quá khứ đã diễn ra vì lý do nào đó."
+    },
+    {
+      "id": "g_c2_14",
+      "level": "C2",
+      "topic": "Scarcely... when",
+      "question": "Scarcely had the vehicle entered the mud pit ___ its rear wheels began to spin.",
+      "options": [
+        "than",
+        "when",
+        "that",
+        "then"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Cặp cấu trúc cố định 'Scarcely / Hardly + had + S + V3 + when + Quá khứ đơn' (không dùng 'than')."
+    },
+    {
+      "id": "g_c2_15",
+      "level": "C2",
+      "topic": "Be that as it may",
+      "question": "The moon stage has low gravity; ___, holding the gas pedal blindly guarantees a flip.",
+      "options": [
+        "being that as it is",
+        "be it as that may",
+        "be that as it may",
+        "as it may be that"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Thành ngữ liên kết nhượng bộ chuẩn C2 'be that as it may' (= dù điều đó đúng đi chăng nữa)."
+    },
+    {
+      "id": "g_c2_16",
+      "level": "C2",
+      "topic": "So + Adj + Inversion",
+      "question": "So abrupt ___ the crater lip that the jeep vaulted straight into a double backflip.",
+      "options": [
+        "it was",
+        "did",
+        "became it",
+        "was"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Cấu trúc đảo ngữ nhấn mạnh 'So + tính từ + be + chủ ngữ + that...'."
+    },
+    {
+      "id": "g_c2_17",
+      "level": "C2",
+      "topic": "Formal Concession (Notwithstanding)",
+      "question": "___ the tight 60 FPS mobile budget, the artist achieved rich layered shading.",
+      "options": [
+        "Notwithstanding",
+        "Albeit",
+        "Even though",
+        "Whereas"
+      ],
+      "answerIndex": 0,
+      "explanationVi": "'Notwithstanding' (= in spite of) là giới từ trang trọng đứng trực tiếp trước cụm danh từ."
+    },
+    {
+      "id": "g_c2_18",
+      "level": "C2",
+      "topic": "Only then + Inversion",
+      "question": "Only then ___ appreciate how essential tire upgrades are on frozen hills.",
+      "options": [
+        "beginners do",
+        "do beginners",
+        "beginners will",
+        "did beginners to"
+      ],
+      "answerIndex": 1,
+      "explanationVi": "Cụm trạng ngữ 'Only then' đứng đầu câu bắt buộc đảo trợ động từ 'do' lên trước chủ ngữ 'beginners'."
+    },
+    {
+      "id": "g_c2_19",
+      "level": "C2",
+      "topic": "Had it not been for",
+      "question": "___ the mid-air brake control, landing upright on the moon would have been impossible.",
+      "options": [
+        "Were it not been for",
+        "If it hadn't for",
+        "Had it not been for",
+        "Hadn't it been for"
+      ],
+      "answerIndex": 2,
+      "explanationVi": "Đảo ngữ điều kiện loại 3 'Had it not been for + N' diễn tả 'nếu không nhờ có... trong quá khứ'."
+    },
+    {
+      "id": "g_c2_20",
+      "level": "C2",
+      "topic": "Not a single + Inversion",
+      "question": "Not a single mistake ___ during the fifteen-question English exam.",
+      "options": [
+        "she made",
+        "made she",
+        "was she make",
+        "did she make"
+      ],
+      "answerIndex": 3,
+      "explanationVi": "Khi cụm tân ngữ phủ định 'Not a single mistake' đặt đầu câu, mệnh đề chính bắt buộc đảo ngữ 'did + S + V0'."
+    }
+  ]
+}

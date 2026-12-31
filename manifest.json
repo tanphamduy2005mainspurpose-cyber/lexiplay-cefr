@@ -1,0 +1,11 @@
+{
+  "name": "LEXIPLAY — 3D English CEFR Arcade",
+  "short_name": "LEXIPLAY",
+  "description": "1,578 Cambridge CEFR A1-C2 words, 120 grammar questions & 4 offline 3D arcade mini-games.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "lang": "vi"
+}
