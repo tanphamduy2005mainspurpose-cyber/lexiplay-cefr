@@ -1,0 +1,41 @@
+name: Sync Release Archive
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: 'URL of zip archive to unpack'
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack archive
+        env:
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+        run: |
+          curl -fSL "$ARCHIVE_URL" -o /tmp/site.zip
+          python3 - << 'PY'
+          import os, zipfile
+          with zipfile.ZipFile('/tmp/site.zip') as zf:
+              for info in zf.infolist():
+                  rel = info.filename.replace('\\', '/').lstrip('/')
+                  if not rel or rel.endswith('/') or '..' in rel.split('/'):
+                      continue
+                  parent = os.path.dirname(rel)
+                  if parent:
+                      os.makedirs(parent, exist_ok=True)
+                  with zf.open(info) as src, open(rel, 'wb') as dst:
+                      dst.write(src.read())
+          PY
+          rm -f .github/workflows/sync-archive.yml
+      - name: Commit unpacked files
+        run: |
+          git config user.name "tanphamduy2005mainspurpose-cyber"
+          git config user.email "tanphamduy2005mainspurpose@gmail.com"
+          git add -A
+          git commit -m "feat: release LEXIPLAY v9.0 RC1 (QA verified, Privacy Policy & CH Play Kit)"
+          git push origin main
